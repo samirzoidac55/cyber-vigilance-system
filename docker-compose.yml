@@ -1,0 +1,59 @@
+version: '3.9'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: cvs-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_DATABASE: cyber-vigilance
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - cvs-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cvs-backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/cyber-vigilance
+      JWT_SECRET: cvs_super_secret_jwt_key_change_in_production_32chars
+      JWT_EXPIRE: 7d
+      JWT_REFRESH_SECRET: cvs_refresh_secret_key_change_in_production_32chars
+      JWT_REFRESH_EXPIRE: 30d
+      FRONTEND_URL: http://localhost:5173
+      NODE_ENV: production
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.2
+    depends_on:
+      - mongodb
+    networks:
+      - cvs-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cvs-frontend
+    restart: unless-stopped
+    ports:
+      - '5173:80'
+    depends_on:
+      - backend
+    networks:
+      - cvs-network
+
+volumes:
+  mongo_data:
+
+networks:
+  cvs-network:
+    driver: bridge
