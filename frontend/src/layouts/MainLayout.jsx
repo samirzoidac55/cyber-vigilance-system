@@ -4,63 +4,59 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useNotifications } from '../context/NotificationContext.jsx';
 import { useSocket } from '../context/SocketContext.jsx';
 import {
-  LayoutDashboard,
-  ShieldAlert,
-  Flame,
-  LayoutGrid,
-  Network,
-  Zap,
-  Brain,
-  FileText,
-  Bell,
-  Users,
-  ClipboardList,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  Shield,
-  User,
-  Search,
-  Settings,
-  ChevronDown,
-  Wifi,
-  WifiOff,
+  LayoutDashboard, ShieldAlert, Flame, LayoutGrid,
+  Network, Zap, Brain, FileText, Bell, Users,
+  ClipboardList, LogOut, ChevronLeft, ChevronRight,
+  Shield, User, Settings, ChevronDown, Radio,
+  Activity, Lock,
 } from 'lucide-react';
 import { getInitials, ROLE_LABELS } from '../utils/helpers.js';
 
 const NAV_ITEMS = [
-  { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { path: '/alerts', label: 'Alertes', icon: ShieldAlert, badgeKey: 'alerts' },
-  { path: '/incidents', label: 'Incidents', icon: Flame },
-  { path: '/kanban', label: 'Tableau Kanban', icon: LayoutGrid },
-  { path: '/correlation', label: 'Corrélation', icon: Network },
-  { path: '/ai', label: 'Analyse IA', icon: Brain },
-  { path: '/reports', label: 'Rapports', icon: FileText },
+  { path: '/dashboard', label: 'Tableau de bord',  icon: LayoutDashboard },
+  { path: '/alerts',    label: 'Alertes',           icon: ShieldAlert,    badgeKey: 'alerts' },
+  { path: '/incidents', label: 'Incidents',         icon: Flame },
+  { path: '/kanban',    label: 'Kanban',            icon: LayoutGrid },
+  { path: '/correlation', label: 'Corrélation',    icon: Network },
+];
+
+const TOOLS_ITEMS = [
+  { path: '/ai',       label: 'Analyse IA',        icon: Brain },
+  { path: '/reports',  label: 'Rapports',           icon: FileText },
   { path: '/notifications', label: 'Notifications', icon: Bell, badgeKey: 'notifications' },
 ];
 
 const ADMIN_ITEMS = [
-  { path: '/simulator', label: 'Simulateur', icon: Zap, roles: ['ADMIN'] },
-  { path: '/users', label: 'Gestion Utilisateurs', icon: Users, roles: ['ADMIN'] },
-  { path: '/audit', label: "Journaux d'Audit", icon: ClipboardList, roles: ['ADMIN', 'SOC_ANALYST'] },
-  { path: '/settings', label: 'Paramètres', icon: Settings, roles: ['ADMIN'] },
+  { path: '/simulator', label: 'Simulateur',        icon: Zap,          roles: ['ADMIN'] },
+  { path: '/users',     label: 'Utilisateurs',      icon: Users,        roles: ['ADMIN'] },
+  { path: '/audit',     label: "Journaux d'audit",  icon: ClipboardList, roles: ['ADMIN', 'SOC_ANALYST'] },
+  { path: '/settings',  label: 'Paramètres',        icon: Settings,     roles: ['ADMIN'] },
 ];
 
-const BREADCRUMB_MAP = {
-  '/dashboard': 'Dashboard',
-  '/alerts': 'Alertes',
-  '/incidents': 'Incidents',
-  '/kanban': 'Tableau Kanban',
+const PAGE_TITLES = {
+  '/dashboard':   'Tableau de bord',
+  '/alerts':      'Alertes',
+  '/incidents':   'Incidents',
+  '/kanban':      'Kanban',
   '/correlation': 'Corrélation',
-  '/simulator': 'Simulateur',
-  '/ai': 'Analyse IA',
-  '/reports': 'Rapports',
+  '/ai':          'Analyse IA',
+  '/reports':     'Rapports',
   '/notifications': 'Notifications',
-  '/users': 'Gestion Utilisateurs',
-  '/audit': "Journaux d'Audit",
-  '/profile': 'Profil',
-  '/settings': 'Paramètres',
+  '/users':       'Utilisateurs',
+  '/audit':       "Journaux d'audit",
+  '/profile':     'Mon profil',
+  '/settings':    'Paramètres',
+  '/simulator':   'Simulateur',
 };
+
+function useCurrentTime() {
+  const [time, setTime] = useState(new Date());
+  useEffect(() => {
+    const id = setInterval(() => setTime(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
 
 export default function MainLayout() {
   const [collapsed, setCollapsed] = useState(false);
@@ -71,19 +67,20 @@ export default function MainLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const userMenuRef = useRef(null);
+  const time = useCurrentTime();
 
-  const pathSegments = location.pathname.split('/').filter(Boolean);
-  const breadcrumb = BREADCRUMB_MAP['/' + pathSegments[0]] || pathSegments[0];
-  const isDetail = pathSegments.length > 1;
+  const pathKey = '/' + location.pathname.split('/').filter(Boolean)[0];
+  const pageTitle = PAGE_TITLES[pathKey] || 'CVS';
+  const isDetail = location.pathname.split('/').filter(Boolean).length > 1;
 
   useEffect(() => {
-    const handleClickOutside = (e) => {
+    const handler = (e) => {
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
         setUserMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
   }, []);
 
   const handleLogout = async () => {
@@ -91,198 +88,268 @@ export default function MainLayout() {
     navigate('/login');
   };
 
-  const canSeeItem = (item) => {
-    if (!item.roles) return true;
-    return item.roles.includes(user?.role);
-  };
+  const canSee = (item) => !item.roles || item.roles.includes(user?.role);
+
+  const timeStr = time.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const dateStr = time.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#080D16]">
-      {/* Sidebar */}
+    <div className="flex h-screen overflow-hidden" style={{ background: '#080D18' }}>
+
+      {/* ── Sidebar ── */}
       <aside
-        className={`flex flex-col bg-[#0D1321] border-r border-[#243044] transition-all duration-300 ${
-          collapsed ? 'w-16' : 'w-64'
-        } flex-shrink-0`}
+        className={`flex flex-col flex-shrink-0 transition-all duration-300 ${collapsed ? 'w-[60px]' : 'w-[220px]'}`}
+        style={{ background: '#0C1120', borderRight: '1px solid #1A2740' }}
       >
-        {/* Logo */}
-        <div className="flex items-center gap-3 px-4 py-5 border-b border-[#243044]">
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-blue-500/20 border border-blue-500/30">
-            <Shield className="h-5 w-5 text-blue-400" />
+        {/* Marque */}
+        <div
+          className="flex items-center gap-3 px-3 py-4"
+          style={{ borderBottom: '1px solid #1A2740', minHeight: 60 }}
+        >
+          <div
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg"
+            style={{
+              background: 'linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%)',
+              boxShadow: '0 0 12px rgba(37,99,235,0.4)',
+            }}
+          >
+            <Shield className="h-4 w-4 text-white" />
           </div>
           {!collapsed && (
-            <div>
-              <span className="text-sm font-bold text-white">CVS</span>
-              <p className="text-xs text-gray-500">SOC Dashboard</p>
+            <div className="leading-tight">
+              <span className="text-sm font-bold" style={{ color: '#E2E8F0', letterSpacing: '-0.02em' }}>
+                CVS
+              </span>
+              <p className="text-[10px]" style={{ color: '#475569' }}>Security Operations</p>
             </div>
           )}
         </div>
 
+        {/* Horloge (sidebar élargie uniquement) */}
+        {!collapsed && (
+          <div className="px-3 py-2.5" style={{ borderBottom: '1px solid #1A2740' }}>
+            <p className="text-sm font-mono font-semibold" style={{ color: '#7DD3FC', letterSpacing: '0.05em' }}>
+              {timeStr}
+            </p>
+            <p className="text-[10px] mt-0.5 capitalize" style={{ color: '#475569' }}>{dateStr}</p>
+          </div>
+        )}
+
         {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-1">
-          {/* Main nav */}
+        <nav className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+
+          {/* Section principale */}
+          {!collapsed && (
+            <p className="px-2 pb-1 text-[9px] font-bold uppercase tracking-widest" style={{ color: '#334155' }}>
+              Surveillance
+            </p>
+          )}
           {NAV_ITEMS.map((item) => (
             <SidebarLink
               key={item.path}
               item={item}
               collapsed={collapsed}
-              unreadCount={item.badgeKey === 'notifications' ? unreadCount : 0}
+              badge={item.badgeKey === 'notifications' ? unreadCount : 0}
             />
           ))}
 
-          {/* Divider */}
-          {ADMIN_ITEMS.some(canSeeItem) && (
-            <div className="pt-3 pb-1">
+          {/* Section outils */}
+          <div className="pt-3">
+            {!collapsed && (
+              <p className="px-2 pb-1 text-[9px] font-bold uppercase tracking-widest" style={{ color: '#334155' }}>
+                Outils
+              </p>
+            )}
+            {collapsed && <div className="my-2 mx-2" style={{ borderTop: '1px solid #1A2740' }} />}
+            {TOOLS_ITEMS.map((item) => (
+              <SidebarLink
+                key={item.path}
+                item={item}
+                collapsed={collapsed}
+                badge={item.badgeKey === 'notifications' ? unreadCount : 0}
+              />
+            ))}
+          </div>
+
+          {/* Section admin */}
+          {ADMIN_ITEMS.some(canSee) && (
+            <div className="pt-3">
               {!collapsed && (
-                <p className="px-3 text-[10px] font-semibold uppercase tracking-widest text-gray-600">
+                <p className="px-2 pb-1 text-[9px] font-bold uppercase tracking-widest" style={{ color: '#334155' }}>
                   Administration
                 </p>
               )}
-              {collapsed && <div className="border-t border-[#243044] mx-2" />}
+              {collapsed && <div className="my-2 mx-2" style={{ borderTop: '1px solid #1A2740' }} />}
+              {ADMIN_ITEMS.filter(canSee).map((item) => (
+                <SidebarLink key={item.path} item={item} collapsed={collapsed} />
+              ))}
             </div>
           )}
-
-          {ADMIN_ITEMS.filter(canSeeItem).map((item) => (
-            <SidebarLink key={item.path} item={item} collapsed={collapsed} />
-          ))}
         </nav>
 
-        {/* User profile at bottom */}
-        <div className="border-t border-[#243044] p-3">
+        {/* Statut connexion */}
+        {!collapsed && (
+          <div
+            className="px-3 py-2 mx-2 mb-2 rounded-lg flex items-center gap-2"
+            style={{ background: connected ? 'rgba(16,185,129,0.08)' : 'rgba(100,116,139,0.08)' }}
+          >
+            <div
+              className="h-1.5 w-1.5 rounded-full flex-shrink-0"
+              style={{
+                background: connected ? '#10B981' : '#475569',
+                boxShadow: connected ? '0 0 6px #10B981' : 'none',
+                animation: connected ? 'pulse 2s infinite' : 'none',
+              }}
+            />
+            <span className="text-[11px]" style={{ color: connected ? '#6EE7B7' : '#475569' }}>
+              {connected ? 'Flux temps réel actif' : 'Hors ligne'}
+            </span>
+          </div>
+        )}
+
+        {/* Profil utilisateur */}
+        <div className="p-2" style={{ borderTop: '1px solid #1A2740' }}>
           {collapsed ? (
             <button
               onClick={() => navigate('/profile')}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 font-semibold text-sm hover:bg-blue-500/30 transition-colors"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-xs font-bold transition-colors"
+              style={{ background: 'rgba(37,99,235,0.15)', color: '#60A5FA' }}
             >
               {getInitials(user?.name)}
             </button>
           ) : (
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400 font-semibold text-sm">
+            <div className="flex items-center gap-2">
+              <div
+                className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-xs font-bold"
+                style={{ background: 'rgba(37,99,235,0.2)', color: '#93C5FD' }}
+              >
                 {getInitials(user?.name)}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">{user?.name}</p>
-                <p className="text-xs text-gray-500 truncate">
+                <p className="text-xs font-semibold truncate" style={{ color: '#CBD5E1' }}>{user?.name}</p>
+                <p className="text-[10px] truncate" style={{ color: '#475569' }}>
                   {ROLE_LABELS[user?.role] || user?.role}
                 </p>
               </div>
               <button
                 onClick={handleLogout}
                 title="Déconnexion"
-                className="p-1.5 rounded-lg text-gray-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                className="p-1 rounded-md transition-colors"
+                style={{ color: '#475569' }}
+                onMouseEnter={e => e.currentTarget.style.color = '#F87171'}
+                onMouseLeave={e => e.currentTarget.style.color = '#475569'}
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
         </div>
 
-        {/* Collapse toggle */}
+        {/* Bouton collapse */}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center justify-center py-3 border-t border-[#243044] text-gray-500 hover:text-white hover:bg-[#1F2937] transition-colors"
+          className="flex items-center justify-center py-2.5 transition-colors"
+          style={{ borderTop: '1px solid #1A2740', color: '#334155' }}
+          onMouseEnter={e => e.currentTarget.style.color = '#94A3B8'}
+          onMouseLeave={e => e.currentTarget.style.color = '#334155'}
         >
-          {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+          {collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
         </button>
       </aside>
 
-      {/* Main content */}
+      {/* ── Contenu principal ── */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Top navbar */}
-        <header className="flex items-center justify-between gap-4 border-b border-[#243044] bg-[#0D1321]/80 backdrop-blur px-6 py-3 flex-shrink-0">
-          {/* Breadcrumb */}
+
+        {/* Topbar */}
+        <header
+          className="flex items-center justify-between gap-4 px-6 py-3 flex-shrink-0"
+          style={{
+            background: 'rgba(12,17,32,0.85)',
+            backdropFilter: 'blur(12px)',
+            borderBottom: '1px solid #1A2740',
+          }}
+        >
+          {/* Fil d'ariane */}
           <div className="flex items-center gap-2 text-sm">
-            <span className="text-gray-500">SOC</span>
-            <span className="text-gray-600">/</span>
-            <span className="text-gray-300 font-medium">{breadcrumb}</span>
+            <Lock className="h-3.5 w-3.5" style={{ color: '#334155' }} />
+            <span style={{ color: '#334155' }}>SOC</span>
+            <span style={{ color: '#1E3A5F' }}>/</span>
+            <span className="font-medium" style={{ color: '#94A3B8' }}>{pageTitle}</span>
             {isDetail && (
               <>
-                <span className="text-gray-600">/</span>
-                <span className="text-gray-400">Détail</span>
+                <span style={{ color: '#1E3A5F' }}>/</span>
+                <span style={{ color: '#64748B' }}>Détail</span>
               </>
             )}
           </div>
 
-          {/* Search + actions */}
-          <div className="flex items-center gap-3">
-            {/* Search */}
-            <div className="relative hidden md:flex items-center">
-              <Search className="absolute left-3 h-4 w-4 text-gray-500" />
-              <input
-                type="text"
-                placeholder="Rechercher..."
-                className="w-56 rounded-lg border border-[#243044] bg-[#111827] py-2 pl-9 pr-4 text-sm text-gray-300 placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30"
-              />
-            </div>
+          {/* Actions droite */}
+          <div className="flex items-center gap-2">
 
-            {/* Connection status */}
+            {/* Indicateur temps réel */}
             <div
-              className={`flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs ${
-                connected
-                  ? 'bg-green-500/10 text-green-400'
-                  : 'bg-gray-500/10 text-gray-500'
-              }`}
+              className="hidden sm:flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11px] font-medium"
+              style={{ background: connected ? 'rgba(16,185,129,0.1)' : 'rgba(100,116,139,0.1)' }}
             >
-              {connected ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
-              <span className="hidden sm:inline">{connected ? 'En ligne' : 'Hors ligne'}</span>
+              <Radio className="h-3 w-3" style={{ color: connected ? '#34D399' : '#64748B' }} />
+              <span style={{ color: connected ? '#6EE7B7' : '#64748B' }}>
+                {connected ? 'Live' : 'Hors ligne'}
+              </span>
             </div>
 
-            {/* Notifications bell */}
+            {/* Cloche notifications */}
             <button
               onClick={() => navigate('/notifications')}
-              className="relative flex items-center justify-center h-9 w-9 rounded-lg border border-[#243044] bg-[#111827] text-gray-400 hover:text-white hover:border-[#3B82F6]/50 transition-colors"
+              className="relative flex items-center justify-center h-8 w-8 rounded-lg transition-colors"
+              style={{ background: '#131B2E', border: '1px solid #1A2740', color: '#64748B' }}
+              onMouseEnter={e => { e.currentTarget.style.borderColor = '#2563EB'; e.currentTarget.style.color = '#93C5FD'; }}
+              onMouseLeave={e => { e.currentTarget.style.borderColor = '#1A2740'; e.currentTarget.style.color = '#64748B'; }}
             >
               <Bell className="h-4 w-4" />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+                <span
+                  className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-white"
+                  style={{ background: '#EF4444', boxShadow: '0 0 8px rgba(239,68,68,0.6)' }}
+                >
                   {unreadCount > 9 ? '9+' : unreadCount}
                 </span>
               )}
             </button>
 
-            {/* User dropdown */}
+            {/* Menu utilisateur */}
             <div className="relative" ref={userMenuRef}>
               <button
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex items-center gap-2 rounded-lg border border-[#243044] bg-[#111827] px-3 py-2 hover:border-[#3B82F6]/50 transition-colors"
+                className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition-colors"
+                style={{ background: '#131B2E', border: '1px solid #1A2740' }}
               >
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 text-xs font-semibold">
+                <div
+                  className="flex h-6 w-6 items-center justify-center rounded-md text-[11px] font-bold"
+                  style={{ background: 'rgba(37,99,235,0.2)', color: '#93C5FD' }}
+                >
                   {getInitials(user?.name)}
                 </div>
-                <span className="hidden sm:block text-sm text-gray-300">{user?.name?.split(' ')[0]}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
+                <span className="hidden sm:block text-xs" style={{ color: '#94A3B8' }}>
+                  {user?.name?.split(' ')[0]}
+                </span>
+                <ChevronDown className="h-3 w-3" style={{ color: '#475569' }} />
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 top-full mt-2 w-48 rounded-xl border border-[#243044] bg-[#111827] shadow-xl z-50">
-                  <div className="p-3 border-b border-[#243044]">
-                    <p className="text-sm font-medium text-white">{user?.name}</p>
-                    <p className="text-xs text-gray-500">{user?.email}</p>
+                <div
+                  className="absolute right-0 top-full mt-2 w-48 rounded-xl z-50"
+                  style={{ background: '#131B2E', border: '1px solid #1A2740', boxShadow: '0 20px 40px rgba(0,0,0,0.5)' }}
+                >
+                  <div className="p-3" style={{ borderBottom: '1px solid #1A2740' }}>
+                    <p className="text-sm font-semibold" style={{ color: '#E2E8F0' }}>{user?.name}</p>
+                    <p className="text-xs mt-0.5 truncate" style={{ color: '#475569' }}>{user?.email}</p>
                   </div>
                   <div className="p-1">
-                    <button
-                      onClick={() => { navigate('/profile'); setUserMenuOpen(false); }}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-300 hover:bg-[#1F2937] hover:text-white transition-colors"
-                    >
-                      <User className="h-4 w-4" />
-                      Mon profil
-                    </button>
+                    <MenuButton icon={User} label="Mon profil" onClick={() => { navigate('/profile'); setUserMenuOpen(false); }} />
                     {user?.role === 'ADMIN' && (
-                      <button
-                        onClick={() => { navigate('/settings'); setUserMenuOpen(false); }}
-                        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-300 hover:bg-[#1F2937] hover:text-white transition-colors"
-                      >
-                        <Settings className="h-4 w-4" />
-                        Paramètres
-                      </button>
+                      <MenuButton icon={Settings} label="Paramètres" onClick={() => { navigate('/settings'); setUserMenuOpen(false); }} />
                     )}
-                    <button
-                      onClick={handleLogout}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 transition-colors"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      Déconnexion
-                    </button>
+                    <MenuButton icon={LogOut} label="Déconnexion" onClick={handleLogout} danger />
                   </div>
                 </div>
               )}
@@ -290,42 +357,83 @@ export default function MainLayout() {
           </div>
         </header>
 
-        {/* Page content */}
-        <main className="flex-1 overflow-y-auto bg-[#080D16]">
+        {/* Zone de contenu */}
+        <main className="flex-1 overflow-y-auto" style={{ background: '#080D18' }}>
           <Outlet />
         </main>
       </div>
+
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.4; }
+        }
+      `}</style>
     </div>
   );
 }
 
-function SidebarLink({ item, collapsed, unreadCount = 0 }) {
+function SidebarLink({ item, collapsed, badge = 0 }) {
   const { icon: Icon, path, label } = item;
-
   return (
     <NavLink
       to={path}
-      className={({ isActive }) =>
-        `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all group relative ${
-          isActive
-            ? 'bg-blue-500/15 text-blue-400 border-l-2 border-blue-500 pl-[10px]'
-            : 'text-gray-400 hover:bg-[#1F2937] hover:text-white border-l-2 border-transparent pl-[10px]'
-        } ${collapsed ? 'justify-center px-2' : ''}`
-      }
       title={collapsed ? label : ''}
+      className={({ isActive }) =>
+        `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs transition-all relative group ${
+          collapsed ? 'justify-center' : ''
+        } ${isActive ? 'sidebar-active' : 'sidebar-inactive'}`
+      }
+      style={({ isActive }) => ({
+        background: isActive ? 'rgba(37,99,235,0.15)' : 'transparent',
+        color: isActive ? '#93C5FD' : '#475569',
+      })}
     >
-      <Icon className="h-4.5 w-4.5 flex-shrink-0 h-5 w-5" />
-      {!collapsed && <span className="flex-1">{label}</span>}
-      {!collapsed && unreadCount > 0 && (
-        <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
-          {unreadCount > 9 ? '9+' : unreadCount}
-        </span>
-      )}
-      {collapsed && unreadCount > 0 && (
-        <span className="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white">
-          {unreadCount > 9 ? '9' : unreadCount}
-        </span>
+      {({ isActive }) => (
+        <>
+          {isActive && (
+            <span
+              className="absolute left-0 top-1 bottom-1 w-0.5 rounded-r"
+              style={{ background: '#3B82F6', boxShadow: '0 0 8px #3B82F6' }}
+            />
+          )}
+          <Icon className="h-4 w-4 flex-shrink-0" />
+          {!collapsed && (
+            <span className="flex-1 font-medium" style={{ color: isActive ? '#BAE6FD' : '#64748B' }}>
+              {label}
+            </span>
+          )}
+          {!collapsed && badge > 0 && (
+            <span
+              className="flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold text-white"
+              style={{ background: '#EF4444' }}
+            >
+              {badge > 9 ? '9+' : badge}
+            </span>
+          )}
+          {collapsed && badge > 0 && (
+            <span
+              className="absolute top-0.5 right-0.5 h-2 w-2 rounded-full"
+              style={{ background: '#EF4444' }}
+            />
+          )}
+        </>
       )}
     </NavLink>
+  );
+}
+
+function MenuButton({ icon: Icon, label, onClick, danger }) {
+  return (
+    <button
+      onClick={onClick}
+      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs transition-colors"
+      style={{ color: danger ? '#F87171' : '#94A3B8' }}
+      onMouseEnter={e => e.currentTarget.style.background = danger ? 'rgba(239,68,68,0.1)' : '#1A2740'}
+      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+    >
+      <Icon className="h-3.5 w-3.5" />
+      {label}
+    </button>
   );
 }
