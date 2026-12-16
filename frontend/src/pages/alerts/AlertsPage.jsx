@@ -10,7 +10,7 @@ import SeverityBadge from '../../components/common/SeverityBadge.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 import { SkeletonRow } from '../../components/common/LoadingSpinner.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
-import { formatDate, SEVERITY_LABELS, STATUS_LABELS } from '../../utils/helpers.js';
+import { formatDate, SEVERITY_LABELS, STATUS_LABELS, sanitizeInput } from '../../utils/helpers.js';
 
 const SEVERITIES = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFORMATIONAL'];
 const STATUSES = ['NEW', 'IN_PROGRESS', 'RESOLVED', 'FALSE_POSITIVE'];
@@ -392,7 +392,15 @@ function CreateAlertModal({ onClose, onCreated }) {
     if (!form.title) { setError('Le titre est requis.'); return; }
     setLoading(true);
     try {
-      await api.post('/alerts', form);
+      // sanitize les champs texte pour éviter le XSS stocké
+      const payload = {
+        ...form,
+        title: sanitizeInput(form.title),
+        description: sanitizeInput(form.description),
+        hostname: sanitizeInput(form.hostname),
+        username: sanitizeInput(form.username),
+      };
+      await api.post('/alerts', payload);
       onCreated();
     } catch (err) {
       setError(err.response?.data?.message || 'Erreur lors de la création.');

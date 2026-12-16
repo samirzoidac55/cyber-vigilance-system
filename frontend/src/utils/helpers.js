@@ -84,3 +84,7 @@ export const getInitials = (name = '') =>
     .join('')
     .toUpperCase()
     .slice(0, 2);
+
+// strip HTML tags from user input before sending to API (fix XSS stocké)
+export const sanitizeInput = (str = '') =>
+  str.replace(/<[^>]*>/g, '').replace(/javascript:/gi, '').trim();

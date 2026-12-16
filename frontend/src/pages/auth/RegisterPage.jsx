@@ -9,7 +9,6 @@ export default function RegisterPage() {
     email: '',
     password: '',
     confirmPassword: '',
-    role: 'VIEWER',
     department: '',
   });
   const [showPassword, setShowPassword] = useState(false);
@@ -45,7 +44,6 @@ export default function RegisterPage() {
         name: form.name,
         email: form.email,
         password: form.password,
-        role: form.role,
         department: form.department,
       });
       setSuccess(true);
@@ -114,30 +112,16 @@ export default function RegisterPage() {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1.5">Rôle</label>
-            <select
-              name="role"
-              value={form.role}
-              onChange={handleChange}
-              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white focus:border-[#3B82F6] focus:outline-none transition-colors"
-            >
-              <option value="VIEWER">Observateur</option>
-              <option value="SOC_ANALYST">Analyste SOC</option>
-            </select>
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-600 mb-1.5">Département</label>
-            <input
-              type="text"
-              name="department"
-              value={form.department}
-              onChange={handleChange}
-              placeholder="SOC, IT..."
-              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none transition-colors"
-            />
-          </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">Département</label>
+          <input
+            type="text"
+            name="department"
+            value={form.department}
+            onChange={handleChange}
+            placeholder="SOC, IT, Sécurité..."
+            className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500/30 transition-colors"
+          />
         </div>
 
         <div>

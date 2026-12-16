@@ -13,7 +13,8 @@ export const register = asyncHandler(async (req, res) => {
     throw new Error('Un compte avec cet email existe déjà');
   }
 
-  const allowedRole = ['ADMIN', 'SOC_ANALYST', 'VIEWER'].includes(role) ? role : 'VIEWER';
+  // ADMIN ne peut pas être défini à l'inscription — uniquement via la console admin
+  const allowedRole = ['SOC_ANALYST', 'VIEWER'].includes(role) ? role : 'VIEWER';
   const user = await User.create({ name, email, password, role: allowedRole });
 
   const token = generateAccessToken(user._id, user.role);
