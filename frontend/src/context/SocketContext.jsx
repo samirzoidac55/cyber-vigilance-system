@@ -12,7 +12,7 @@ export function SocketProvider({ children }) {
   useEffect(() => {
     if (!user) return;
 
-    const s = io('http://localhost:5000', {
+    const s = io('http://localhost:5001', {
       auth: { token: localStorage.getItem('token') },
     });
 

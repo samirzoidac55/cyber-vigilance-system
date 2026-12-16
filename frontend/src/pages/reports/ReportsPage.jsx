@@ -89,18 +89,6 @@ export default function ReportsPage() {
     } catch {}
   };
 
-  const handleDownloadReport = async (report) => {
-    try {
-      const res = await api.get(`/reports/${report._id}/download`, { responseType: 'blob' });
-      const url = URL.createObjectURL(res.data);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rapport_${report._id}.pdf`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch {}
-  };
-
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between flex-wrap gap-4">
@@ -253,12 +241,7 @@ export default function ReportsPage() {
                     <p className="text-xs text-gray-500">{timeAgo(report.createdAt)}</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => handleDownloadReport(report)}
-                  className="flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-xs text-gray-500 hover:text-white hover:border-blue-500/50 transition-colors"
-                >
-                  <Download className="h-3.5 w-3.5" /> Télécharger
-                </button>
+                <span className="text-xs text-gray-400 italic">Généré</span>
               </div>
             ))
           )}

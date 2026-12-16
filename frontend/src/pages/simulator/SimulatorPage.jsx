@@ -64,7 +64,7 @@ export default function SimulatorPage() {
         await api.post('/simulator/stop');
         setStatus(prev => ({ ...prev, running: false }));
       } else if (action === 'generate') {
-        await api.post('/simulator/generate');
+        await api.post('/simulator/generate-one');
       }
       await fetchStatus();
     } catch (err) { console.error(err); }
@@ -75,7 +75,7 @@ export default function SimulatorPage() {
     setFrequencyInput(val);
     if (status.running) {
       try {
-        await api.patch('/simulator/frequency', { frequency: val * 1000 });
+        await api.put('/simulator/frequency', { frequency: val * 1000 });
         setStatus(prev => ({ ...prev, frequency: val * 1000 }));
       } catch {}
     }
