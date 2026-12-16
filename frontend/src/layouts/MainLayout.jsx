@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useNotifications } from '../context/NotificationContext.jsx';
@@ -6,440 +6,191 @@ import { useSocket } from '../context/SocketContext.jsx';
 import { getInitials, ROLE_LABELS } from '../utils/helpers.js';
 
 export default function MainLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [sidebarExpanded, setSidebarExpanded] = useState(
-    localStorage.getItem('sidebar-expanded') !== 'false'
-  );
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
 
   const { user, logout } = useAuth();
   const { unreadCount } = useNotifications();
   const { connected } = useSocket();
   const navigate = useNavigate();
   const location = useLocation();
-  const userMenuRef = useRef(null);
-  const sidebarRef = useRef(null);
-  const triggerRef = useRef(null);
+  const isAdmin = user?.role === 'ADMIN';
 
-  // close sidebar on click outside (mobile)
   useEffect(() => {
-    const handler = ({ target }) => {
-      if (!sidebarRef.current || !triggerRef.current) return;
-      if (!sidebarOpen || sidebarRef.current.contains(target) || triggerRef.current.contains(target)) return;
-      setSidebarOpen(false);
-    };
-    document.addEventListener('click', handler);
-    return () => document.removeEventListener('click', handler);
-  });
-
-  // close sidebar on ESC
-  useEffect(() => {
-    const handler = ({ keyCode }) => {
-      if (!sidebarOpen || keyCode !== 27) return;
-      setSidebarOpen(false);
-    };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  });
-
-  // body class for sidebar expand/collapse
-  useEffect(() => {
-    localStorage.setItem('sidebar-expanded', sidebarExpanded);
-    if (sidebarExpanded) {
-      document.querySelector('body').classList.add('sidebar-expanded');
-    } else {
-      document.querySelector('body').classList.remove('sidebar-expanded');
-    }
-  }, [sidebarExpanded]);
-
-  // close user menu on outside click
-  useEffect(() => {
-    const handler = (e) => {
-      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
-        setUserMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    const h = (e) => { if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setUserMenuOpen(false); };
+    document.addEventListener('mousedown', h);
+    return () => document.removeEventListener('mousedown', h);
   }, []);
 
-  const handleLogout = async () => {
-    await logout();
-    navigate('/login');
-  };
+  const handleLogout = async () => { await logout(); navigate('/login'); };
 
-  const isAdmin = user?.role === 'ADMIN';
-  const isAnalyst = user?.role === 'SOC_ANALYST' || isAdmin;
-
-  const { pathname } = location;
+  const nav = [
+    {
+      section: 'CVS Platform',
+      items: [
+        { to: '/dashboard',     label: 'Dashboard',           icon: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z' },
+        { to: '/alerts',        label: 'Alertes',             icon: 'M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z', badge: unreadCount },
+        { to: '/incidents',     label: 'Incidents',           icon: 'M12 2l9 4.5V12c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V6.5L12 2z' },
+        { to: '/kanban',        label: 'Kanban',              icon: 'M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7' },
+        { to: '/correlation',   label: 'Moteur de détection', icon: 'M21 21l-4.35-4.35M11 19A8 8 0 1 0 11 3a8 8 0 0 0 0 16z' },
+        { to: '/ai',            label: 'Analyse IA',          icon: 'M9.75 3.1v5.7a2.25 2.25 0 01-.66 1.6L5 14.5m4.75-11.4c-.25.02-.5.05-.75.08m.75-.08a24 24 0 014.5 0m0 0v5.7a2.25 2.25 0 00.66 1.6L19 14.5' },
+        { to: '/reports',       label: 'Rapports',            icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+      ],
+    },
+    {
+      section: 'Administration',
+      adminOnly: false,
+      items: [
+        { to: '/simulator',     label: 'Simulateur',          icon: 'M5 3l14 9-14 9V3z', adminOnly: true },
+        { to: '/users',         label: 'Utilisateurs',        icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z', adminOnly: true },
+        { to: '/audit',         label: "Journaux d'audit",    icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4' },
+        { to: '/notifications', label: 'Notifications',       icon: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9', badge: unreadCount },
+        { to: '/settings',      label: 'Paramètres',          icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z', adminOnly: true },
+      ],
+    },
+  ];
 
   return (
-    <div className="flex h-[100dvh] overflow-hidden bg-gray-900 dark:bg-gray-900">
+    <div style={{ display:'flex', flexDirection:'column', height:'100vh', overflow:'hidden', fontFamily:'Inter,sans-serif' }}>
 
-      {/* ── Sidebar backdrop (mobile) ── */}
-      <div
-        className={`fixed inset-0 bg-gray-900/50 z-40 lg:hidden transition-opacity duration-200 ${
-          sidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        aria-hidden="true"
-      />
+      {/* BLACK HEADER */}
+      <header style={{ background:'#111111', height:'56px', flexShrink:0, display:'flex', alignItems:'center', justifyContent:'space-between', padding:'0 20px', zIndex:50 }}>
+        <div style={{ display:'flex', alignItems:'center', gap:'10px' }}>
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <path d="M13 1.5L3 6v7c0 6.4 4 12.4 10 14 6-1.6 10-7.6 10-14V6L13 1.5z" fill="rgba(249,115,22,0.2)" stroke="#f97316" strokeWidth="1.5"/>
+            <path d="M9 13l3 3 5-5" stroke="#f97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <span style={{ color:'#fff', fontWeight:700, fontSize:'14px', letterSpacing:'-0.01em' }}>Cyber Vigilance System</span>
+          <span style={{ background:'rgba(249,115,22,0.2)', color:'#fb923c', fontSize:'10px', fontWeight:700, padding:'2px 7px', borderRadius:'999px', letterSpacing:'0.05em' }}>AI SOC</span>
+        </div>
 
-      {/* ── Sidebar ── */}
-      <div
-        id="sidebar"
-        ref={sidebarRef}
-        className={`flex flex-col absolute z-40 left-0 top-0 lg:static lg:left-auto lg:top-auto lg:translate-x-0 h-[100dvh] overflow-y-scroll lg:overflow-y-auto no-scrollbar w-64 lg:w-20 lg:sidebar-expanded:!w-64 shrink-0 bg-gray-800 dark:bg-gray-800 p-4 transition-all duration-200 ease-in-out rounded-r-2xl shadow-xs ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-64'
-        }`}
-      >
-        {/* Sidebar header */}
-        <div className="flex justify-between mb-10 pr-3 sm:px-2">
-          {/* Close button (mobile) */}
-          <button
-            ref={triggerRef}
-            className="lg:hidden text-gray-500 hover:text-gray-400"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          >
-            <span className="sr-only">Fermer</span>
-            <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-              <path d="M10.7 18.7l1.4-1.4L7.8 13H20v-2H7.8l4.3-4.3-1.4-1.4L4 12z" />
+        <div style={{ display:'flex', alignItems:'center', gap:'6px' }}>
+          {/* Live dot */}
+          <div style={{ display:'flex', alignItems:'center', gap:'5px', padding:'4px 10px', borderRadius:'999px', background: connected ? 'rgba(34,197,94,0.12)' : 'rgba(255,255,255,0.06)' }}>
+            <span style={{ width:'6px', height:'6px', borderRadius:'50%', background: connected ? '#22C55E' : '#6b7280', boxShadow: connected ? '0 0 5px #22C55E' : 'none' }}/>
+            <span style={{ color: connected ? '#86efac' : '#6b7280', fontSize:'11px', fontWeight:500 }}>{connected ? 'Live' : 'Offline'}</span>
+          </div>
+
+          {/* Bell */}
+          <HeaderBtn onClick={() => navigate('/notifications')}>
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="#9ca3af" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
-          </button>
-          {/* Logo */}
-          <NavLink end to="/dashboard" className="block">
-            <div className="flex items-center gap-2">
-              <svg className="fill-violet-500 shrink-0" xmlns="http://www.w3.org/2000/svg" width={32} height={32}>
-                <path d="M12 2L4 6v5c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4z" />
+            {unreadCount > 0 && (
+              <span style={{ position:'absolute', top:'4px', right:'4px', width:'15px', height:'15px', background:'#f97316', color:'#fff', fontSize:'8px', fontWeight:800, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center' }}>
+                {unreadCount > 9 ? '9+' : unreadCount}
+              </span>
+            )}
+          </HeaderBtn>
+
+          {/* Profile */}
+          <div ref={userMenuRef} style={{ position:'relative' }}>
+            <button
+              onClick={() => setUserMenuOpen(!userMenuOpen)}
+              style={{ display:'flex', alignItems:'center', gap:'7px', padding:'5px 10px', borderRadius:'7px', background:'transparent', border:'none', cursor:'pointer' }}
+              onMouseOver={e => e.currentTarget.style.background='rgba(255,255,255,0.08)'}
+              onMouseOut={e => e.currentTarget.style.background='transparent'}
+            >
+              <div style={{ width:'26px', height:'26px', borderRadius:'50%', background:'#f97316', color:'#fff', fontSize:'10px', fontWeight:800, display:'flex', alignItems:'center', justifyContent:'center' }}>
+                {getInitials(user?.name)}
+              </div>
+              <span style={{ color:'#e5e7eb', fontSize:'13px', fontWeight:500 }}>{user?.name?.split(' ')[0]}</span>
+              <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="#9ca3af" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7"/>
               </svg>
-              <span className="font-bold text-gray-100 lg:opacity-0 lg:sidebar-expanded:opacity-100 duration-200 whitespace-nowrap">
-                CVS
-              </span>
-            </div>
-          </NavLink>
-        </div>
+            </button>
 
-        {/* Navigation links */}
-        <div className="space-y-8">
-
-          {/* Surveillance */}
-          <div>
-            <h3 className="text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold pl-3">
-              <span className="hidden lg:block lg:sidebar-expanded:hidden text-center w-6" aria-hidden="true">···</span>
-              <span className="lg:hidden lg:sidebar-expanded:block">Surveillance</span>
-            </h3>
-            <ul className="mt-3 space-y-0.5">
-              <SidebarItem
-                to="/dashboard"
-                label="Tableau de bord"
-                active={pathname.includes('dashboard')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M5.936.278A7.983 7.983 0 0 1 8 0a8 8 0 1 1-8 8c0-.722.104-1.413.278-2.064a1 1 0 1 1 1.932.516A5.99 5.99 0 0 0 2 8a6 6 0 1 0 6-6c-.53 0-1.045.076-1.548.21A1 1 0 1 1 5.936.278Z" />
-                    <path d="M6.068 7.482A2.003 2.003 0 0 0 8 10a2 2 0 1 0-.518-3.932L3.707 2.293a1 1 0 0 0-1.414 1.414l3.775 3.775Z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/alerts"
-                label="Alertes"
-                active={pathname.includes('alert')}
-                badge={unreadCount > 0 ? unreadCount : null}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm1 9H7V7h2v5z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/incidents"
-                label="Incidents"
-                active={pathname.includes('incident') && !pathname.includes('kanban')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 12c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm1-3H7V4h2v5z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/kanban"
-                label="Kanban"
-                active={pathname.includes('kanban')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M14 0H2C.9 0 0 .9 0 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zM4 13H2V3h2v10zm5 0H7V3h2v10zm5 0h-2V3h2v10z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/correlation"
-                label="Corrélation"
-                active={pathname.includes('correlation')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M14 7H9V2a1 1 0 0 0-2 0v5H2a1 1 0 0 0 0 2h5v5a1 1 0 0 0 2 0V9h5a1 1 0 0 0 0-2z" />
-                  </svg>
-                }
-              />
-            </ul>
-          </div>
-
-          {/* Outils */}
-          <div>
-            <h3 className="text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold pl-3">
-              <span className="hidden lg:block lg:sidebar-expanded:hidden text-center w-6" aria-hidden="true">···</span>
-              <span className="lg:hidden lg:sidebar-expanded:block">Outils</span>
-            </h3>
-            <ul className="mt-3 space-y-0.5">
-              <SidebarItem
-                to="/ai"
-                label="Analyse IA"
-                active={pathname.includes('ai')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M8 1a5 5 0 1 0 0 10A5 5 0 0 0 8 1zm1 7H7V6h2v2zm0-4H7V4h2v0z" />
-                    <path d="M8 12v3H6v-1H4v-2h4z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/reports"
-                label="Rapports"
-                active={pathname.includes('reports')}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M9 0H3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V5L9 0zm3 15H4V1h4v5h4v9z" />
-                  </svg>
-                }
-              />
-              <SidebarItem
-                to="/notifications"
-                label="Notifications"
-                active={pathname.includes('notifications')}
-                badge={unreadCount > 0 ? unreadCount : null}
-                icon={
-                  <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M14 14.5v.5H2v-.5c0-.276.111-.526.293-.707L4 12.5V7a4 4 0 0 1 3.1-3.9L7 3V2a1 1 0 0 1 2 0v1l-.1.1A4 4 0 0 1 12 7v5.5l1.707 1.293c.182.181.293.431.293.707z" />
-                  </svg>
-                }
-              />
-            </ul>
-          </div>
-
-          {/* Administration */}
-          {isAnalyst && (
-            <div>
-              <h3 className="text-xs uppercase text-gray-400 dark:text-gray-500 font-semibold pl-3">
-                <span className="hidden lg:block lg:sidebar-expanded:hidden text-center w-6" aria-hidden="true">···</span>
-                <span className="lg:hidden lg:sidebar-expanded:block">Administration</span>
-              </h3>
-              <ul className="mt-3 space-y-0.5">
-                {isAdmin && (
-                  <SidebarItem
-                    to="/simulator"
-                    label="Simulateur"
-                    active={pathname.includes('simulator')}
-                    icon={
-                      <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                        <path d="M6 0l8 8-8 8V0z" />
-                      </svg>
-                    }
-                  />
-                )}
-                {isAdmin && (
-                  <SidebarItem
-                    to="/users"
-                    label="Utilisateurs"
-                    active={pathname.includes('users')}
-                    icon={
-                      <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                        <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 1c-3.3 0-6 1.8-6 4v1h12v-1c0-2.2-2.7-4-6-4z" />
-                      </svg>
-                    }
-                  />
-                )}
-                <SidebarItem
-                  to="/audit"
-                  label="Journaux d'audit"
-                  active={pathname.includes('audit')}
-                  icon={
-                    <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                      <path d="M12 2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM5 11H4v-1h1v1zm0-3H4V7h1v1zm0-3H4V4h1v1zm7 6H6v-1h6v1zm0-3H6V7h6v1zm0-3H6V4h6v1z" />
-                    </svg>
-                  }
-                />
-                {isAdmin && (
-                  <SidebarItem
-                    to="/settings"
-                    label="Paramètres"
-                    active={pathname.includes('settings')}
-                    icon={
-                      <svg className="shrink-0 fill-current" width="16" height="16" viewBox="0 0 16 16">
-                        <path d="M13.4 8c0-.2 0-.5-.1-.7l1.5-1.1c.1-.1.2-.3.1-.4l-1.4-2.4c-.1-.2-.3-.2-.4-.2l-1.7.7c-.4-.3-.8-.5-1.3-.7l-.3-1.8c0-.2-.2-.3-.4-.3H6.6c-.2 0-.4.1-.4.3l-.3 1.8c-.5.1-.9.4-1.3.7l-1.7-.7c-.2-.1-.4 0-.4.2L1.1 5.8c-.1.2 0 .4.1.4L2.7 7.3c-.1.2-.1.5-.1.7s0 .5.1.7L1.2 9.8c-.1.1-.2.3-.1.4l1.4 2.4c.1.2.3.2.4.2l1.7-.7c.4.3.8.5 1.3.7l.3 1.8c0 .2.2.3.4.3h2.8c.2 0 .4-.1.4-.3l.3-1.8c.5-.1.9-.4 1.3-.7l1.7.7c.2.1.4 0 .4-.2l1.4-2.4c.1-.2 0-.4-.1-.4l-1.5-1.1c.1-.2.1-.5.1-.7zM8 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
-                      </svg>
-                    }
-                  />
-                )}
-              </ul>
-            </div>
-          )}
-        </div>
-
-        {/* Sidebar footer */}
-        <div className="pt-3 mt-auto">
-          {/* Status connexion */}
-          <div className="mb-3 px-3 py-2 rounded-lg bg-gray-900/50">
-            <div className="flex items-center gap-2">
-              <div className={`w-2 h-2 rounded-full shrink-0 ${connected ? 'bg-green-500' : 'bg-gray-500'}`}
-                style={{ boxShadow: connected ? '0 0 6px #22c55e' : 'none' }}
-              />
-              <span className="text-xs text-gray-400 lg:opacity-0 lg:sidebar-expanded:opacity-100 duration-200 whitespace-nowrap">
-                {connected ? 'Flux temps réel actif' : 'Hors ligne'}
-              </span>
-            </div>
-          </div>
-
-          {/* Expand/collapse button */}
-          <div className="flex justify-end mt-2">
-            <div className="hidden lg:inline-flex">
-              <button onClick={() => setSidebarExpanded(!sidebarExpanded)} className="text-gray-400 hover:text-gray-100 transition-colors">
-                <span className="sr-only">Réduire la barre</span>
-                <svg className="shrink-0 fill-current text-gray-400 sidebar-expanded:rotate-180" width="16" height="16" viewBox="0 0 16 16">
-                  <path d="M15 16a1 1 0 0 1-.7-.3 1 1 0 0 1 0-1.4l3.3-3.3-3.3-3.3a1 1 0 0 1 1.4-1.4l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 0 1-.7.3zM8.3 15.7a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4l4-4a1 1 0 0 1 1.4 1.4L5 11l3.3 3.3a1 1 0 0 1 0 1.4z" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Contenu principal ── */}
-      <div className="relative flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
-
-        {/* ── Header ── */}
-        <header className="sticky top-0 before:absolute before:inset-0 before:backdrop-blur-md dark:before:bg-gray-900/90 before:-z-10 z-30 border-b border-gray-700/60">
-          <div className="px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-16">
-
-              {/* Gauche : burger (mobile) + fil d'ariane */}
-              <div className="flex items-center gap-3">
-                <button
-                  ref={triggerRef}
-                  className="text-gray-400 hover:text-gray-200 lg:hidden"
-                  onClick={(e) => { e.stopPropagation(); setSidebarOpen(!sidebarOpen); }}
-                >
-                  <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                    <rect x="4" y="5" width="16" height="2" />
-                    <rect x="4" y="11" width="16" height="2" />
-                    <rect x="4" y="17" width="16" height="2" />
-                  </svg>
-                </button>
-                <div className="flex items-center gap-1 text-sm">
-                  <span className="text-gray-500">SOC</span>
-                  <span className="text-gray-600">/</span>
-                  <span className="text-gray-300 font-medium">
-                    {getBreadcrumb(pathname)}
-                  </span>
+            {userMenuOpen && (
+              <div style={{ position:'absolute', right:0, top:'calc(100% + 6px)', width:'210px', background:'#1f2937', border:'1px solid rgba(255,255,255,0.09)', borderRadius:'10px', boxShadow:'0 10px 30px rgba(0,0,0,0.5)', zIndex:100, overflow:'hidden' }}>
+                <div style={{ padding:'12px 14px', borderBottom:'1px solid rgba(255,255,255,0.08)' }}>
+                  <p style={{ color:'#f9fafb', fontSize:'13px', fontWeight:600, margin:0 }}>{user?.name}</p>
+                  <p style={{ color:'#6b7280', fontSize:'11px', margin:'2px 0 0' }}>{ROLE_LABELS[user?.role]}</p>
+                </div>
+                <div style={{ padding:'5px' }}>
+                  <DDItem label="Mon profil" onClick={() => { navigate('/profile'); setUserMenuOpen(false); }} />
+                  {isAdmin && <DDItem label="Paramètres" onClick={() => { navigate('/settings'); setUserMenuOpen(false); }} />}
+                  <div style={{ borderTop:'1px solid rgba(255,255,255,0.08)', margin:'4px 0' }}/>
+                  <DDItem label="Déconnexion" onClick={handleLogout} danger />
                 </div>
               </div>
-
-              {/* Droite : statut + notifs + profil */}
-              <div className="flex items-center space-x-3">
-
-                {/* Indicateur temps réel */}
-                <div className={`hidden sm:flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full ${
-                  connected ? 'bg-green-500/15 text-green-400' : 'bg-gray-700/50 text-gray-500'
-                }`}>
-                  <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-green-500' : 'bg-gray-500'}`}
-                    style={{ boxShadow: connected ? '0 0 4px #22c55e' : 'none' }}
-                  />
-                  <span>{connected ? 'Live' : 'Offline'}</span>
-                </div>
-
-                {/* Cloche notifications */}
-                <button
-                  onClick={() => navigate('/notifications')}
-                  className="relative w-8 h-8 flex items-center justify-center hover:bg-gray-700/50 rounded-full transition-colors"
-                >
-                  <svg className="fill-current text-gray-400" width="16" height="16" viewBox="0 0 16 16">
-                    <path d="M14 14.5v.5H2v-.5c0-.276.111-.526.293-.707L4 12.5V7a4 4 0 0 1 3.1-3.9L7 3V2a1 1 0 0 1 2 0v1l-.1.1A4 4 0 0 1 12 7v5.5l1.707 1.293c.182.181.293.431.293.707z" />
-                  </svg>
-                  {unreadCount > 0 && (
-                    <span className="absolute top-0 right-0 w-4 h-4 bg-violet-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-                      {unreadCount > 9 ? '9+' : unreadCount}
-                    </span>
-                  )}
-                </button>
-
-                {/* Séparateur */}
-                <hr className="w-px h-6 bg-gray-700 border-none" />
-
-                {/* Menu profil */}
-                <div className="relative" ref={userMenuRef}>
-                  <button
-                    onClick={() => setUserMenuOpen(!userMenuOpen)}
-                    className="inline-flex items-center gap-2 hover:bg-gray-700/50 rounded-lg px-2 py-1 transition-colors"
-                  >
-                    <div className="w-7 h-7 rounded-full bg-violet-500/20 text-violet-400 text-xs font-semibold flex items-center justify-center">
-                      {getInitials(user?.name)}
-                    </div>
-                    <div className="hidden sm:block text-left">
-                      <p className="text-sm font-medium text-gray-100 leading-tight">{user?.name?.split(' ')[0]}</p>
-                      <p className="text-xs text-gray-500">{ROLE_LABELS[user?.role]}</p>
-                    </div>
-                    <svg className="shrink-0 fill-current text-gray-500 ml-1" width="11" height="7" viewBox="0 0 11 7">
-                      <path d="M5.4 6.8L0 1.4 1.4 0l4 4 4-4 1.4 1.4z" />
-                    </svg>
-                  </button>
-
-                  {userMenuOpen && (
-                    <div className="absolute right-0 top-full mt-1.5 w-56 bg-gray-800 border border-gray-700/60 rounded-xl shadow-xl z-50 overflow-hidden">
-                      <div className="px-4 py-3 border-b border-gray-700/60">
-                        <p className="text-sm font-semibold text-gray-100">{user?.name}</p>
-                        <p className="text-xs text-gray-500 truncate mt-0.5">{user?.email}</p>
-                      </div>
-                      <div className="p-1.5">
-                        <button
-                          onClick={() => { navigate('/profile'); setUserMenuOpen(false); }}
-                          className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-300 hover:bg-gray-700/60 rounded-lg transition-colors text-left"
-                        >
-                          <svg className="fill-current w-4 h-4 text-gray-500" viewBox="0 0 16 16">
-                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 1c-3.3 0-6 1.8-6 4v1h12v-1c0-2.2-2.7-4-6-4z" />
-                          </svg>
-                          Mon profil
-                        </button>
-                        {isAdmin && (
-                          <button
-                            onClick={() => { navigate('/settings'); setUserMenuOpen(false); }}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-gray-300 hover:bg-gray-700/60 rounded-lg transition-colors text-left"
-                          >
-                            <svg className="fill-current w-4 h-4 text-gray-500" viewBox="0 0 16 16">
-                              <path d="M13.4 8c0-.2 0-.5-.1-.7l1.5-1.1c.1-.1.2-.3.1-.4l-1.4-2.4c-.1-.2-.3-.2-.4-.2l-1.7.7c-.4-.3-.8-.5-1.3-.7l-.3-1.8c0-.2-.2-.3-.4-.3H6.6c-.2 0-.4.1-.4.3l-.3 1.8c-.5.1-.9.4-1.3.7l-1.7-.7c-.2-.1-.4 0-.4.2L1.1 5.8c-.1.2 0 .4.1.4L2.7 7.3c-.1.2-.1.5-.1.7s0 .5.1.7L1.2 9.8c-.1.1-.2.3-.1.4l1.4 2.4c.1.2.3.2.4.2l1.7-.7c.4.3.8.5 1.3.7l.3 1.8c0 .2.2.3.4.3h2.8c.2 0 .4-.1.4-.3l.3-1.8c.5-.1.9-.4 1.3-.7l1.7.7c.2.1.4 0 .4-.2l1.4-2.4c.1-.2 0-.4-.1-.4l-1.5-1.1c.1-.2.1-.5.1-.7zM8 10c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
-                            </svg>
-                            Paramètres
-                          </button>
-                        )}
-                        <div className="mt-1 border-t border-gray-700/60 pt-1">
-                          <button
-                            onClick={handleLogout}
-                            className="w-full flex items-center gap-2.5 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10 rounded-lg transition-colors text-left"
-                          >
-                            <svg className="fill-current w-4 h-4" viewBox="0 0 16 16">
-                              <path d="M6 2H2v12h4v-2H4V4h2V2zm8 6-4-4v3H6v2h4v3l4-4z" />
-                            </svg>
-                            Déconnexion
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            )}
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* Page content */}
-        <main className="grow">
+      {/* BODY */}
+      <div style={{ display:'flex', flex:1, overflow:'hidden' }}>
+
+        {/* WHITE SIDEBAR */}
+        <aside style={{ width: sidebarOpen ? '218px' : '52px', flexShrink:0, background:'#ffffff', borderRight:'1px solid #e5e7eb', display:'flex', flexDirection:'column', transition:'width 0.18s ease', overflow:'hidden' }}>
+
+          <div style={{ display:'flex', alignItems:'center', justifyContent: sidebarOpen ? 'space-between' : 'center', padding:'10px 12px', borderBottom:'1px solid #f3f4f6', minHeight:'44px' }}>
+            {sidebarOpen && <span style={{ fontSize:'11px', fontWeight:600, color:'#374151', whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{user?.name || 'CVS'}</span>}
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              style={{ width:'22px', height:'22px', display:'flex', alignItems:'center', justifyContent:'center', borderRadius:'5px', border:'none', background:'transparent', cursor:'pointer', color:'#9ca3af', flexShrink:0 }}
+              onMouseOver={e => e.currentTarget.style.background='#f3f4f6'}
+              onMouseOut={e => e.currentTarget.style.background='transparent'}
+            >
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                {sidebarOpen
+                  ? <path strokeLinecap="round" strokeLinejoin="round" d="M11 19l-7-7 7-7"/>
+                  : <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7"/>}
+              </svg>
+            </button>
+          </div>
+
+          <nav style={{ flex:1, overflowY:'auto', padding:'6px 0' }} className="no-scrollbar">
+            {nav.map(group => {
+              const items = group.items.filter(it => !it.adminOnly || isAdmin);
+              if (!items.length) return null;
+              return (
+                <div key={group.section} style={{ marginBottom:'2px' }}>
+                  {sidebarOpen && (
+                    <p style={{ padding:'8px 14px 3px', fontSize:'9.5px', fontWeight:700, letterSpacing:'0.1em', textTransform:'uppercase', color:'#9ca3af', margin:0 }}>
+                      {group.section}
+                    </p>
+                  )}
+                  {items.map(item => {
+                    const active = location.pathname.startsWith(item.to);
+                    return (
+                      <NavLink key={item.to} to={item.to} end={item.to === '/dashboard'} style={{ textDecoration:'none', display:'block', position:'relative' }}>
+                        {({ isActive }) => {
+                          const on = isActive || active;
+                          return (
+                            <div
+                              style={{ display:'flex', alignItems:'center', gap:'9px', padding: sidebarOpen ? '8px 14px' : '8px 0', justifyContent: sidebarOpen ? 'flex-start' : 'center', cursor:'pointer', color: on ? '#f97316' : '#4b5563', background: on ? '#fff7ed' : 'transparent', borderRight: on ? '3px solid #f97316' : '3px solid transparent', minHeight:'36px', transition:'background 0.1s, color 0.1s' }}
+                              onMouseOver={e => { if (!on) e.currentTarget.style.background='#f9fafb'; }}
+                              onMouseOut={e => { if (!on) e.currentTarget.style.background='transparent'; }}
+                            >
+                              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke={on ? '#f97316' : '#6b7280'} strokeWidth="1.8" style={{ flexShrink:0 }}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d={item.icon}/>
+                              </svg>
+                              {sidebarOpen && (
+                                <>
+                                  <span style={{ fontSize:'13px', fontWeight: on ? 600 : 400, whiteSpace:'nowrap', flex:1, color: on ? '#ea580c' : '#374151' }}>{item.label}</span>
+                                  {item.badge > 0 && (
+                                    <span style={{ background:'#f97316', color:'#fff', fontSize:'10px', fontWeight:700, borderRadius:'999px', padding:'1px 5px', flexShrink:0 }}>
+                                      {item.badge > 9 ? '9+' : item.badge}
+                                    </span>
+                                  )}
+                                </>
+                              )}
+                            </div>
+                          );
+                        }}
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </nav>
+        </aside>
+
+        {/* CONTENT */}
+        <main style={{ flex:1, background:'#f9fafb', overflowY:'auto' }}>
           <Outlet />
         </main>
       </div>
@@ -447,63 +198,21 @@ export default function MainLayout() {
   );
 }
 
-function SidebarItem({ to, label, active, icon, badge }) {
+function HeaderBtn({ onClick, children }) {
   return (
-    <li className="mb-0.5 last:mb-0">
-      <NavLink
-        end
-        to={to}
-        className={({ isActive }) =>
-          `block text-gray-200 truncate transition duration-150 ${
-            isActive || active ? '' : 'hover:text-white'
-          }`
-        }
-      >
-        {({ isActive: navActive }) => {
-          const isActive = navActive || active;
-          return (
-            <div className={`flex items-center justify-between gap-1.5 px-3 py-2 rounded-lg transition-colors ${
-              isActive ? 'bg-gray-900 dark:bg-gray-900' : 'hover:bg-gray-700/40'
-            }`}>
-              <div className="flex items-center gap-3">
-                <span className={isActive ? 'text-violet-500' : 'text-gray-400 dark:text-gray-500'}>
-                  {icon}
-                </span>
-                <span className={`text-sm font-medium lg:opacity-0 lg:sidebar-expanded:opacity-100 duration-200 ${
-                  isActive ? 'text-gray-100' : 'text-gray-400 dark:text-gray-500'
-                }`}>
-                  {label}
-                </span>
-              </div>
-              {badge && (
-                <span className="lg:opacity-0 lg:sidebar-expanded:opacity-100 duration-200 ml-auto bg-violet-500 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
-                  {badge > 9 ? '9+' : badge}
-                </span>
-              )}
-            </div>
-          );
-        }}
-      </NavLink>
-    </li>
+    <button onClick={onClick} style={{ position:'relative', width:'32px', height:'32px', display:'flex', alignItems:'center', justifyContent:'center', borderRadius:'7px', background:'transparent', border:'none', cursor:'pointer' }}
+      onMouseOver={e => e.currentTarget.style.background='rgba(255,255,255,0.08)'}
+      onMouseOut={e => e.currentTarget.style.background='transparent'}
+    >{children}</button>
   );
 }
 
-function getBreadcrumb(pathname) {
-  const map = {
-    '/dashboard':    'Tableau de bord',
-    '/alerts':       'Alertes',
-    '/incidents':    'Incidents',
-    '/kanban':       'Kanban',
-    '/correlation':  'Corrélation',
-    '/ai':           'Analyse IA',
-    '/reports':      'Rapports',
-    '/notifications':'Notifications',
-    '/users':        'Utilisateurs',
-    '/audit':        "Journaux d'audit",
-    '/profile':      'Mon profil',
-    '/settings':     'Paramètres',
-    '/simulator':    'Simulateur',
-  };
-  const key = '/' + pathname.split('/').filter(Boolean)[0];
-  return map[key] || 'CVS';
+function DDItem({ label, onClick, danger }) {
+  return (
+    <button onClick={onClick}
+      style={{ width:'100%', display:'flex', alignItems:'center', gap:'8px', padding:'7px 10px', borderRadius:'6px', border:'none', background:'transparent', cursor:'pointer', fontSize:'13px', color: danger ? '#f87171' : '#d1d5db', textAlign:'left' }}
+      onMouseOver={e => e.currentTarget.style.background = danger ? 'rgba(239,68,68,0.1)' : 'rgba(255,255,255,0.06)'}
+      onMouseOut={e => e.currentTarget.style.background='transparent'}
+    >{label}</button>
+  );
 }

@@ -35,8 +35,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="bg-gray-800 shadow-xs rounded-2xl p-8">
-      <h2 className="text-xl font-bold text-gray-100 mb-1">Connexion</h2>
+    <div className="bg-white shadow-sm rounded-2xl p-8">
+      <h2 className="text-xl font-bold text-gray-900 mb-1">Connexion</h2>
       <p className="text-sm text-gray-500 mb-6">Accédez à votre tableau de bord SOC</p>
 
       {error && (
@@ -48,7 +48,7 @@ export default function LoginPage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Adresse e-mail
           </label>
           <input
@@ -56,13 +56,13 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="votre@email.com"
-            className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-4 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/30 transition-colors"
+            className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-600 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500/30 transition-colors"
             autoComplete="email"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Mot de passe
           </label>
           <div className="relative">
@@ -71,13 +71,13 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-4 py-2.5 pr-11 text-sm text-gray-100 placeholder-gray-600 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/30 transition-colors"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 pr-11 text-sm text-gray-900 placeholder-gray-600 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500/30 transition-colors"
               autoComplete="current-password"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 transition-colors"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -87,7 +87,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors mt-2"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors mt-2"
         >
           {loading ? (
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -100,7 +100,7 @@ export default function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-gray-500">
         Pas encore de compte ?{' '}
-        <Link to="/register" className="text-violet-400 hover:text-violet-300 font-medium transition-colors">
+        <Link to="/register" className="text-orange-500 hover:text-orange-600 font-medium transition-colors">
           Créer un compte
         </Link>
       </p>

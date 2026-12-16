@@ -80,20 +80,20 @@ export default function ProfilePage() {
   return (
     <div className="max-w-2xl space-y-6">
       {/* Avatar + Info */}
-      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-6">
+      <div className="rounded-lg border border-gray-200 bg-white p-6">
         <div className="flex items-center gap-6">
-          <div className="h-20 w-20 rounded-2xl bg-violet-500/20 border-2 border-violet-500/30 flex items-center justify-center text-2xl font-bold text-violet-400">
+          <div className="h-20 w-20 rounded-2xl bg-orange-100 border-2 border-orange-500/30 flex items-center justify-center text-2xl font-bold text-orange-500">
             {initials}
           </div>
           <div>
             <h2 className="text-xl font-bold text-white">{user?.name}</h2>
-            <p className="text-sm text-gray-400">{user?.email}</p>
+            <p className="text-sm text-gray-500">{user?.email}</p>
             <div className="flex items-center gap-3 mt-2">
-              <span className="rounded-full bg-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">
+              <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-medium text-orange-500">
                 {ROLE_LABELS[user?.role] || user?.role}
               </span>
               {user?.department && (
-                <span className="rounded-full bg-gray-700/40 px-3 py-1 text-xs text-gray-400">
+                <span className="rounded-full bg-gray-100/40 px-3 py-1 text-xs text-gray-500">
                   {user.department}
                 </span>
               )}
@@ -108,7 +108,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Edit profile form */}
-      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-6">
+      <div className="rounded-lg border border-gray-200 bg-white p-6">
         <h3 className="text-base font-semibold text-white mb-4">Informations du profil</h3>
         <form onSubmit={handleProfileSave} className="space-y-4">
           {profileSuccess && (
@@ -122,45 +122,45 @@ export default function ProfilePage() {
             </div>
           )}
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Nom complet</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Nom complet</label>
             <input
               type="text"
               value={profileForm.name}
               onChange={e => setProfileForm(p => ({ ...p, name: e.target.value }))}
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2.5 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Email</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Email</label>
             <input
               type="email"
               value={user?.email || ''}
               disabled
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-700/40 px-3 py-2.5 text-sm text-gray-500 cursor-not-allowed"
+              className="w-full rounded-lg border border-gray-200 bg-gray-100/40 px-3 py-2.5 text-sm text-gray-500 cursor-not-allowed"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Département</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Département</label>
             <input
               type="text"
               value={profileForm.department}
               onChange={e => setProfileForm(p => ({ ...p, department: e.target.value }))}
               placeholder="Ex: SOC, IT, Sécurité..."
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2.5 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 text-sm text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Rôle</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Rôle</label>
             <input
               value={ROLE_LABELS[user?.role] || user?.role || ''}
               disabled
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-700/40 px-3 py-2.5 text-sm text-gray-500 cursor-not-allowed"
+              className="w-full rounded-lg border border-gray-200 bg-gray-100/40 px-3 py-2.5 text-sm text-gray-500 cursor-not-allowed"
             />
           </div>
           <button
             type="submit"
             disabled={profileLoading}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:opacity-60 transition-colors"
           >
             {profileLoading ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -173,7 +173,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Change password */}
-      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-6">
+      <div className="rounded-lg border border-gray-200 bg-white p-6">
         <h3 className="text-base font-semibold text-white mb-4">Changer le mot de passe</h3>
         <form onSubmit={handlePasswordSave} className="space-y-4">
           {passwordSuccess && (
@@ -190,19 +190,19 @@ export default function ProfilePage() {
             const labels = ['Mot de passe actuel', 'Nouveau mot de passe', 'Confirmer le nouveau mot de passe'];
             return (
               <div key={field}>
-                <label className="block text-xs font-medium text-gray-400 mb-1.5">{labels[i]}</label>
+                <label className="block text-xs font-medium text-gray-500 mb-1.5">{labels[i]}</label>
                 <div className="relative">
                   <input
                     type={showPasswords[field] ? 'text' : 'password'}
                     value={passwordForm[field]}
                     onChange={e => setPasswordForm(p => ({ ...p, [field]: e.target.value }))}
                     placeholder="••••••••"
-                    className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2.5 pr-11 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+                    className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2.5 pr-11 text-sm text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => toggleShowPassword(field)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                   >
                     {showPasswords[field] ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -213,7 +213,7 @@ export default function ProfilePage() {
           <button
             type="submit"
             disabled={passwordLoading}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-500 disabled:opacity-60 transition-colors"
           >
             {passwordLoading ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />

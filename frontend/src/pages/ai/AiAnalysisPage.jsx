@@ -55,14 +55,14 @@ export default function AiAnalysisPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold text-white">Analyse par Intelligence Artificielle</h1>
-        <p className="text-sm text-gray-400 mt-0.5">Sélectionnez une alerte pour obtenir une analyse IA détaillée</p>
+        <p className="text-sm text-gray-500 mt-0.5">Sélectionnez une alerte pour obtenir une analyse IA détaillée</p>
       </div>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Alert selector */}
-        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
-          <div className="border-b border-gray-700/60 p-4">
-            <h3 className="text-sm font-semibold text-gray-300 mb-3">Sélectionner une alerte</h3>
+        <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="border-b border-gray-200 p-4">
+            <h3 className="text-sm font-semibold text-gray-600 mb-3">Sélectionner une alerte</h3>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
               <input
@@ -70,14 +70,14 @@ export default function AiAnalysisPage() {
                 placeholder="Rechercher des alertes..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 pl-9 pr-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 pl-9 pr-3 py-2 text-sm text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none"
               />
             </div>
           </div>
           <div className="overflow-y-auto max-h-[400px] divide-y divide-[#243044]/50">
             {loadingAlerts ? (
               <div className="flex items-center justify-center py-12">
-                <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-700/60 border-t-blue-400" />
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-blue-400" />
               </div>
             ) : alerts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-gray-600">
@@ -95,7 +95,7 @@ export default function AiAnalysisPage() {
                 >
                   <SeverityBadge severity={alert.severity} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-200 truncate">{alert.title}</p>
+                    <p className="text-sm font-medium text-gray-800 truncate">{alert.title}</p>
                     <p className="text-xs text-gray-500 mt-0.5">{timeAgo(alert.createdAt)}</p>
                   </div>
                   <ChevronRight className="h-4 w-4 text-gray-600 shrink-0" />
@@ -106,10 +106,10 @@ export default function AiAnalysisPage() {
         </div>
 
         {/* Analysis result */}
-        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
-          <div className="flex items-center gap-2 border-b border-gray-700/60 p-4">
+        <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="flex items-center gap-2 border-b border-gray-200 p-4">
             <Brain className="h-5 w-5 text-purple-400" />
-            <h3 className="text-sm font-semibold text-gray-300">Résultat de l'analyse</h3>
+            <h3 className="text-sm font-semibold text-gray-600">Résultat de l'analyse</h3>
           </div>
 
           <div className="p-5">
@@ -138,7 +138,7 @@ export default function AiAnalysisPage() {
                 {/* Alert title */}
                 <div className="rounded-lg border border-purple-500/20 bg-purple-500/5 px-3 py-2">
                   <p className="text-xs text-purple-400 font-medium mb-0.5">Alerte analysée</p>
-                  <p className="text-sm text-gray-300">{currentResult.alertTitle}</p>
+                  <p className="text-sm text-gray-600">{currentResult.alertTitle}</p>
                 </div>
 
                 {currentResult.error ? (
@@ -151,7 +151,7 @@ export default function AiAnalysisPage() {
                     {currentResult.explanation && (
                       <div>
                         <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">Explication</p>
-                        <p className="text-sm text-gray-300 leading-relaxed">{currentResult.explanation}</p>
+                        <p className="text-sm text-gray-600 leading-relaxed">{currentResult.explanation}</p>
                       </div>
                     )}
 
@@ -192,7 +192,7 @@ export default function AiAnalysisPage() {
                         </p>
                         <ol className="space-y-2">
                           {currentResult.recommendations.map((r, i) => (
-                            <li key={i} className="flex gap-2 text-sm text-gray-300">
+                            <li key={i} className="flex gap-2 text-sm text-gray-600">
                               <span className="text-purple-400 font-bold shrink-0">{i + 1}.</span>
                               {r}
                             </li>
@@ -208,7 +208,7 @@ export default function AiAnalysisPage() {
                         </p>
                         <ul className="space-y-2">
                           {currentResult.investigationQuestions.map((q, i) => (
-                            <li key={i} className="flex gap-2 text-sm text-gray-300">
+                            <li key={i} className="flex gap-2 text-sm text-gray-600">
                               <span className="text-cyan-400 shrink-0">?</span>
                               {q}
                             </li>
@@ -226,9 +226,9 @@ export default function AiAnalysisPage() {
 
       {/* History */}
       {history.length > 0 && (
-        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
-          <div className="border-b border-gray-700/60 px-5 py-4">
-            <h3 className="text-sm font-semibold text-gray-300">Historique des analyses ({history.length})</h3>
+        <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="border-b border-gray-200 px-5 py-4">
+            <h3 className="text-sm font-semibold text-gray-600">Historique des analyses ({history.length})</h3>
           </div>
           <div className="divide-y divide-[#243044]/50">
             {history.map((item, i) => (
@@ -239,7 +239,7 @@ export default function AiAnalysisPage() {
               >
                 <Brain className="h-4 w-4 text-purple-400 shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-300 truncate">{item.alertTitle}</p>
+                  <p className="text-sm text-gray-600 truncate">{item.alertTitle}</p>
                   <p className="text-xs text-gray-600 mt-0.5">{formatDate(item.analyzedAt)}</p>
                 </div>
                 {item.confidence !== undefined && (

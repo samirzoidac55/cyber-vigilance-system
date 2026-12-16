@@ -131,7 +131,7 @@ export default function AlertsPage() {
       {/* Header */}
       <div className="sm:flex sm:justify-between sm:items-center mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-100">Alertes de Sécurité</h1>
+          <h1 className="text-2xl font-bold text-gray-900">Alertes de Sécurité</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             {pagination.total} alerte{pagination.total > 1 ? 's' : ''} au total
           </p>
@@ -139,20 +139,20 @@ export default function AlertsPage() {
         <div className="flex gap-2 mt-4 sm:mt-0">
           <button
             onClick={() => fetchAlerts(pagination.page)}
-            className="flex items-center gap-2 rounded-lg border border-gray-700/60 bg-gray-800 px-3 py-2 text-sm text-gray-400 hover:text-gray-100 transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
           >
             <RefreshCw className="h-4 w-4" />
           </button>
           <button
             onClick={handleExportCSV}
-            className="flex items-center gap-2 rounded-lg border border-gray-700/60 bg-gray-800 px-3 py-2 text-sm text-gray-400 hover:text-gray-100 transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-500 hover:text-gray-900 transition-colors"
           >
             <Download className="h-4 w-4" />
             <span className="hidden sm:inline">Exporter CSV</span>
           </button>
           <button
             onClick={() => setShowCreateModal(true)}
-            className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-500 transition-colors"
           >
             <Plus className="h-4 w-4" />
             <span className="hidden sm:inline">Créer une alerte</span>
@@ -161,7 +161,7 @@ export default function AlertsPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-gray-800 shadow-xs rounded-xl p-4 mb-6">
+      <div className="bg-white shadow-sm rounded-lg p-4 mb-6">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
           <div className="relative xl:col-span-2">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
@@ -170,13 +170,13 @@ export default function AlertsPage() {
               placeholder="Rechercher..."
               value={filters.search}
               onChange={(e) => handleFilterChange('search', e.target.value)}
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 pl-9 pr-3 py-2 text-sm text-gray-100 placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 pl-9 pr-3 py-2 text-sm text-gray-900 placeholder-gray-600 focus:border-orange-500 focus:outline-none"
             />
           </div>
           <select
             value={filters.severity}
             onChange={(e) => handleFilterChange('severity', e.target.value)}
-            className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
           >
             <option value="">Toutes sévérités</option>
             {SEVERITIES.map((s) => <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>)}
@@ -184,7 +184,7 @@ export default function AlertsPage() {
           <select
             value={filters.status}
             onChange={(e) => handleFilterChange('status', e.target.value)}
-            className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
           >
             <option value="">Tous statuts</option>
             {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
@@ -192,7 +192,7 @@ export default function AlertsPage() {
           <select
             value={filters.category}
             onChange={(e) => handleFilterChange('category', e.target.value)}
-            className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
           >
             <option value="">Toutes catégories</option>
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -201,19 +201,19 @@ export default function AlertsPage() {
             type="date"
             value={filters.dateFrom}
             onChange={(e) => handleFilterChange('dateFrom', e.target.value)}
-            className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
           />
         </div>
       </div>
 
       {/* Bulk actions */}
       {selected.length > 0 && (
-        <div className="flex items-center gap-3 rounded-lg border border-violet-500/30 bg-violet-500/10 px-4 py-3 mb-4">
-          <span className="text-sm text-violet-400 font-medium">{selected.length} sélectionné(s)</span>
+        <div className="flex items-center gap-3 rounded-lg border border-orange-500/30 bg-orange-50 px-4 py-3 mb-4">
+          <span className="text-sm text-orange-500 font-medium">{selected.length} sélectionné(s)</span>
           <select
             value={bulkStatus}
             onChange={(e) => setBulkStatus(e.target.value)}
-            className="rounded-lg border border-gray-700/60 bg-gray-800 px-3 py-1.5 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+            className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
           >
             <option value="">Changer statut...</option>
             {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
@@ -221,13 +221,13 @@ export default function AlertsPage() {
           <button
             onClick={handleBulkUpdate}
             disabled={!bulkStatus || bulkLoading}
-            className="rounded-lg bg-violet-500/20 px-3 py-1.5 text-sm text-violet-400 hover:bg-violet-500/30 disabled:opacity-50 transition-colors"
+            className="rounded-lg bg-orange-100 px-3 py-1.5 text-sm text-orange-500 hover:bg-orange-500/30 disabled:opacity-50 transition-colors"
           >
             {bulkLoading ? 'Application...' : 'Appliquer'}
           </button>
           <button
             onClick={() => setSelected([])}
-            className="ml-auto text-xs text-gray-500 hover:text-gray-300 transition-colors"
+            className="ml-auto text-xs text-gray-500 hover:text-gray-600 transition-colors"
           >
             Annuler
           </button>
@@ -235,17 +235,17 @@ export default function AlertsPage() {
       )}
 
       {/* Table */}
-      <div className="bg-gray-800 shadow-xs rounded-xl overflow-hidden" ref={tableRef}>
+      <div className="bg-white shadow-sm rounded-lg overflow-hidden" ref={tableRef}>
         <div className="overflow-x-auto">
-          <table className="table-auto w-full text-gray-300">
-            <thead className="text-xs uppercase text-gray-500 bg-gray-700/50">
+          <table className="table-auto w-full text-gray-600">
+            <thead className="text-xs uppercase text-gray-500 bg-gray-100">
               <tr>
                 <th className="px-4 py-3">
                   <input
                     type="checkbox"
                     checked={selected.length === alerts.length && alerts.length > 0}
                     onChange={handleSelectAll}
-                    className="rounded border-gray-600 bg-gray-900 accent-violet-500"
+                    className="rounded border-gray-200 bg-gray-50 accent-orange-500"
                   />
                 </th>
                 <th className="px-4 py-3 text-left font-semibold">Sévérité</th>
@@ -258,7 +258,7 @@ export default function AlertsPage() {
                 <th className="px-4 py-3 text-right font-semibold">Actions</th>
               </tr>
             </thead>
-            <tbody className="text-sm divide-y divide-gray-700/60">
+            <tbody className="text-sm divide-y divide-gray-100">
               {loading ? (
                 Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i}>
@@ -280,7 +280,7 @@ export default function AlertsPage() {
                   <tr
                     key={alert._id}
                     onClick={() => navigate(`/alerts/${alert._id}`)}
-                    className={`hover:bg-gray-700/30 cursor-pointer transition-colors ${
+                    className={`hover:bg-gray-100/30 cursor-pointer transition-colors ${
                       newAlertIds.has(alert._id) ? 'alert-new-row' : ''
                     }`}
                   >
@@ -289,24 +289,24 @@ export default function AlertsPage() {
                         type="checkbox"
                         checked={selected.includes(alert._id)}
                         onChange={() => handleSelect(alert._id)}
-                        className="rounded border-gray-600 bg-gray-900 accent-violet-500"
+                        className="rounded border-gray-200 bg-gray-50 accent-orange-500"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <SeverityBadge severity={alert.severity} />
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-sm font-medium text-gray-100 max-w-[200px] truncate">{alert.title}</p>
+                      <p className="text-sm font-medium text-gray-900 max-w-[200px] truncate">{alert.title}</p>
                     </td>
                     <td className="px-4 py-3 hidden md:table-cell">
-                      <span className="rounded-full bg-gray-700 px-2 py-0.5 text-xs text-gray-400">
+                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-500">
                         {alert.category || '—'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-xs text-gray-400 font-mono hidden lg:table-cell">
+                    <td className="px-4 py-3 text-xs text-gray-500 font-mono hidden lg:table-cell">
                       {alert.hostname || '—'}
                     </td>
-                    <td className="px-4 py-3 text-xs text-gray-400 font-mono hidden xl:table-cell">
+                    <td className="px-4 py-3 text-xs text-gray-500 font-mono hidden xl:table-cell">
                       {alert.sourceIp || '—'}
                     </td>
                     <td className="px-4 py-3">
@@ -319,7 +319,7 @@ export default function AlertsPage() {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => navigate(`/alerts/${alert._id}`)}
-                          className="p-1.5 rounded-lg text-gray-500 hover:text-violet-400 hover:bg-violet-500/10 transition-colors"
+                          className="p-1.5 rounded-lg text-gray-500 hover:text-orange-500 hover:bg-orange-50 transition-colors"
                           title="Voir"
                         >
                           <Eye className="h-4 w-4" />
@@ -342,7 +342,7 @@ export default function AlertsPage() {
 
         {/* Pagination */}
         {pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-gray-700/60 px-4 py-3">
+          <div className="flex items-center justify-between border-t border-gray-200 px-4 py-3">
             <p className="text-xs text-gray-500">
               Page {pagination.page} sur {pagination.totalPages} — {pagination.total} résultats
             </p>
@@ -350,7 +350,7 @@ export default function AlertsPage() {
               <button
                 onClick={() => fetchAlerts(pagination.page - 1)}
                 disabled={pagination.page <= 1}
-                className="flex items-center gap-1 rounded-lg border border-gray-700/60 px-3 py-1.5 text-sm text-gray-400 hover:text-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-500 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Précédent
@@ -358,7 +358,7 @@ export default function AlertsPage() {
               <button
                 onClick={() => fetchAlerts(pagination.page + 1)}
                 disabled={pagination.page >= pagination.totalPages}
-                className="flex items-center gap-1 rounded-lg border border-gray-700/60 px-3 py-1.5 text-sm text-gray-400 hover:text-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-500 hover:text-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Suivant
                 <ChevronRight className="h-4 w-4" />
@@ -403,7 +403,7 @@ function CreateAlertModal({ onClose, onCreated }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-[#243044] bg-[#111827] shadow-2xl">
+      <div className="w-full max-w-lg rounded-2xl border border-[#243044] bg-white shadow-2xl">
         <div className="flex items-center justify-between p-5 border-b border-[#243044]">
           <h2 className="text-lg font-semibold text-white">Créer une Alerte</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-white transition-colors text-xl leading-none">&times;</button>
@@ -411,31 +411,31 @@ function CreateAlertModal({ onClose, onCreated }) {
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {error && <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-3 py-2 text-sm text-red-400">{error}</div>}
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Titre *</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Titre *</label>
             <input
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
               placeholder="Titre de l'alerte"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Description</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Description</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
               rows={3}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none resize-none"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none resize-none"
               placeholder="Description détaillée..."
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Sévérité</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Sévérité</label>
               <select
                 value={form.severity}
                 onChange={(e) => setForm((p) => ({ ...p, severity: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
               >
                 {['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFORMATIONAL'].map((s) => (
                   <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>
@@ -443,11 +443,11 @@ function CreateAlertModal({ onClose, onCreated }) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Catégorie</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Catégorie</label>
               <select
                 value={form.category}
                 onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
               >
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -455,26 +455,26 @@ function CreateAlertModal({ onClose, onCreated }) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">IP Source</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">IP Source</label>
               <input
                 value={form.sourceIp}
                 onChange={(e) => setForm((p) => ({ ...p, sourceIp: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
                 placeholder="192.168.1.1"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Hôte</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Hôte</label>
               <input
                 value={form.hostname}
                 onChange={(e) => setForm((p) => ({ ...p, hostname: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
                 placeholder="srv-web-01"
               />
             </div>
           </div>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-[#243044] py-2 text-sm text-gray-400 hover:text-white transition-colors">
+            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-[#243044] py-2 text-sm text-gray-500 hover:text-white transition-colors">
               Annuler
             </button>
             <button

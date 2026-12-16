@@ -87,31 +87,31 @@ export default function SimulatorPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-xl font-bold text-white">Simulateur d'Événements</h1>
-          <p className="text-sm text-gray-400 mt-0.5">Génération d'alertes de test pour l'environnement SOC</p>
+          <p className="text-sm text-gray-500 mt-0.5">Génération d'alertes de test pour l'environnement SOC</p>
         </div>
         <button
           onClick={() => { fetchStatus(); fetchRecentAlerts(); }}
-          className="flex items-center gap-2 rounded-lg border border-gray-700/60 px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-500 hover:text-white transition-colors"
         >
           <RefreshCw className="h-4 w-4" /> Actualiser
         </button>
       </div>
 
       {/* Status bar */}
-      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
+      <div className="rounded-lg border border-gray-200 bg-white p-5">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <div className={`h-3 w-3 rounded-full ${status.running ? 'bg-green-500 animate-pulse' : 'bg-gray-500'}`} />
-              <span className={`text-sm font-medium ${status.running ? 'text-green-400' : 'text-gray-400'}`}>
+              <span className={`text-sm font-medium ${status.running ? 'text-green-400' : 'text-gray-500'}`}>
                 {status.running ? 'En cours d\'exécution' : 'Arrêté'}
               </span>
             </div>
-            <div className="text-sm text-gray-400">
+            <div className="text-sm text-gray-500">
               Fréquence: <span className="text-white font-medium">{Math.round((status.frequency || 10000) / 1000)}s</span>
             </div>
-            <div className="text-sm text-gray-400">
-              Total généré: <span className="text-violet-400 font-bold">{status.totalGenerated || 0}</span>
+            <div className="text-sm text-gray-500">
+              Total généré: <span className="text-orange-500 font-bold">{status.totalGenerated || 0}</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -122,8 +122,8 @@ export default function SimulatorPage() {
       </div>
 
       {/* Controls */}
-      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-        <h3 className="text-sm font-semibold text-gray-300 mb-4">Contrôles du simulateur</h3>
+      <div className="rounded-lg border border-gray-200 bg-white p-5">
+        <h3 className="text-sm font-semibold text-gray-600 mb-4">Contrôles du simulateur</h3>
         <div className="flex flex-wrap items-center gap-3">
           <button
             onClick={() => handleAction('start')}
@@ -152,21 +152,21 @@ export default function SimulatorPage() {
           <button
             onClick={() => handleAction('generate')}
             disabled={actionLoading === 'generate'}
-            className="flex items-center gap-2 rounded-lg border border-violet-500/30 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-violet-400 hover:bg-violet-500/20 disabled:opacity-50 transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-orange-500/30 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-orange-500 hover:bg-orange-100 disabled:opacity-50 transition-colors"
           >
             {actionLoading === 'generate' ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-blue-400/30 border-t-blue-400" /> : <Zap className="h-4 w-4" />}
             Générer un événement
           </button>
 
           <div className="flex items-center gap-2 ml-4">
-            <label className="text-sm text-gray-400">Fréquence:</label>
+            <label className="text-sm text-gray-500">Fréquence:</label>
             <input
               type="number"
               min={5}
               max={60}
               value={frequencyInput}
               onChange={e => handleFrequencyChange(Number(e.target.value))}
-              className="w-16 rounded-lg border border-gray-700/60 bg-gray-900 px-2 py-1.5 text-sm text-white text-center focus:border-violet-500 focus:outline-none"
+              className="w-16 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1.5 text-sm text-white text-center focus:border-orange-500 focus:outline-none"
             />
             <span className="text-sm text-gray-500">secondes</span>
           </div>
@@ -175,10 +175,10 @@ export default function SimulatorPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Live feed */}
-        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
-          <div className="flex items-center justify-between border-b border-gray-700/60 px-5 py-4">
+        <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-semibold text-gray-300">Flux en direct</h3>
+              <h3 className="text-sm font-semibold text-gray-600">Flux en direct</h3>
               {status.running && <span className="flex h-2 w-2 rounded-full bg-green-500 animate-pulse" />}
             </div>
             <span className="text-xs text-gray-500">{liveFeed.length} événement(s)</span>
@@ -195,7 +195,7 @@ export default function SimulatorPage() {
                   <div key={alert._feedId || i} className="flex items-start gap-3 px-5 py-3 animate-[fadeIn_0.3s_ease]">
                     <SeverityBadge severity={alert.severity} />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-200 truncate">{alert.title || 'Alerte simulée'}</p>
+                      <p className="text-sm text-gray-800 truncate">{alert.title || 'Alerte simulée'}</p>
                       <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500">
                         {alert.sourceIp && <span className="font-mono">{alert.sourceIp}</span>}
                         {alert.hostname && <span>{alert.hostname}</span>}
@@ -210,15 +210,15 @@ export default function SimulatorPage() {
         </div>
 
         {/* Recent events from API */}
-        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
-          <div className="flex items-center justify-between border-b border-gray-700/60 px-5 py-4">
-            <h3 className="text-sm font-semibold text-gray-300">Alertes récentes (API)</h3>
+        <div className="rounded-lg border border-gray-200 bg-white">
+          <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+            <h3 className="text-sm font-semibold text-gray-600">Alertes récentes (API)</h3>
             <span className="text-xs text-gray-500">{recentAlerts.length} alertes</span>
           </div>
           <div className="overflow-y-auto max-h-96">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-700/60 border-t-blue-400" />
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-200 border-t-blue-400" />
               </div>
             ) : recentAlerts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-gray-600">
@@ -228,7 +228,7 @@ export default function SimulatorPage() {
             ) : (
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-700/60">
+                  <tr className="border-b border-gray-200">
                     <th className="px-4 py-2 text-left text-xs text-gray-500 font-medium">Sévérité</th>
                     <th className="px-4 py-2 text-left text-xs text-gray-500 font-medium">Titre</th>
                     <th className="px-4 py-2 text-left text-xs text-gray-500 font-medium hidden md:table-cell">Date</th>
@@ -238,7 +238,7 @@ export default function SimulatorPage() {
                   {recentAlerts.map(alert => (
                     <tr key={alert._id} className="hover:bg-white/2 transition-colors">
                       <td className="px-4 py-2"><SeverityBadge severity={alert.severity} /></td>
-                      <td className="px-4 py-2 text-gray-300 truncate max-w-[180px]">{alert.title}</td>
+                      <td className="px-4 py-2 text-gray-600 truncate max-w-[180px]">{alert.title}</td>
                       <td className="px-4 py-2 text-xs text-gray-500 hidden md:table-cell">{timeAgo(alert.createdAt)}</td>
                     </tr>
                   ))}

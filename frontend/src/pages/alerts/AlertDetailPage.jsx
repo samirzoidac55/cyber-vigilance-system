@@ -100,10 +100,10 @@ export default function AlertDetailPage() {
   if (loading) return <PageLoader text="Chargement de l'alerte..." />;
   if (error) return (
     <div className="p-6">
-      <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center text-red-400">
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-6 text-center text-red-400">
         <AlertTriangle className="h-8 w-8 mx-auto mb-2" />
         <p>{error}</p>
-        <button onClick={() => navigate('/alerts')} className="mt-3 text-sm text-violet-400 hover:underline">
+        <button onClick={() => navigate('/alerts')} className="mt-3 text-sm text-orange-500 hover:underline">
           ← Retour aux alertes
         </button>
       </div>
@@ -116,7 +116,7 @@ export default function AlertDetailPage() {
       <div>
         <button
           onClick={() => navigate('/alerts')}
-          className="flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-4 transition-colors"
+          className="flex items-center gap-2 text-sm text-gray-500 hover:text-white mb-4 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           Retour aux alertes
@@ -129,7 +129,7 @@ export default function AlertDetailPage() {
               <StatusBadge status={alert.status} />
             </div>
             <h1 className="text-2xl font-bold text-white">{alert.title}</h1>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-gray-500 mt-1">
               Créée le {formatDate(alert.createdAt)}
               {alert.source && ` · Source: ${alert.source}`}
             </p>
@@ -162,16 +162,16 @@ export default function AlertDetailPage() {
         {/* Main content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Description */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-            <h3 className="text-sm font-semibold text-gray-300 mb-3">Description</h3>
-            <p className="text-sm text-gray-400 leading-relaxed">
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-600 mb-3">Description</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">
               {alert.description || 'Aucune description fournie.'}
             </p>
           </div>
 
           {/* Network info */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-            <h3 className="text-sm font-semibold text-gray-300 mb-4">Informations Réseau</h3>
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-600 mb-4">Informations Réseau</h3>
             <div className="grid grid-cols-2 gap-4">
               <InfoField icon={Globe} label="IP Source" value={alert.sourceIp} mono />
               <InfoField icon={Globe} label="IP Destination" value={alert.destinationIp} mono />
@@ -185,13 +185,13 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Notes */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-semibold text-gray-300">Notes de l'analyste</h3>
+              <h3 className="text-sm font-semibold text-gray-600">Notes de l'analyste</h3>
               <button
                 onClick={handleSaveNotes}
                 disabled={savingNotes}
-                className="flex items-center gap-1.5 rounded-lg bg-violet-600/20 px-3 py-1.5 text-xs text-violet-400 hover:bg-violet-600/30 disabled:opacity-60 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg bg-orange-600/20 px-3 py-1.5 text-xs text-orange-500 hover:bg-orange-600/30 disabled:opacity-60 transition-colors"
               >
                 {savingNotes ? <div className="h-3 w-3 animate-spin rounded-full border border-blue-400/30 border-t-blue-400" /> : <Save className="h-3 w-3" />}
                 Sauvegarder
@@ -202,13 +202,13 @@ export default function AlertDetailPage() {
               onChange={(e) => setNotes(e.target.value)}
               rows={5}
               placeholder="Ajoutez vos notes d'investigation..."
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none resize-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-orange-500 focus:outline-none resize-none"
             />
           </div>
 
           {/* AI Analysis Result */}
           {(aiLoading || aiResult) && (
-            <div className="rounded-xl border border-purple-500/30 bg-purple-500/5 p-5">
+            <div className="rounded-lg border border-purple-500/30 bg-purple-500/5 p-5">
               <div className="flex items-center gap-2 mb-4">
                 <Brain className="h-5 w-5 text-purple-400" />
                 <h3 className="text-sm font-semibold text-purple-300">Analyse IA</h3>
@@ -219,7 +219,7 @@ export default function AlertDetailPage() {
                 )}
               </div>
               {aiLoading ? (
-                <div className="flex items-center gap-3 text-sm text-gray-400">
+                <div className="flex items-center gap-3 text-sm text-gray-500">
                   <div className="h-4 w-4 animate-spin rounded-full border-2 border-purple-400/30 border-t-purple-400" />
                   Analyse en cours...
                 </div>
@@ -228,7 +228,7 @@ export default function AlertDetailPage() {
               ) : (
                 <div className="space-y-4">
                   {aiResult.explanation && (
-                    <p className="text-sm text-gray-300 leading-relaxed">{aiResult.explanation}</p>
+                    <p className="text-sm text-gray-600 leading-relaxed">{aiResult.explanation}</p>
                   )}
                   {aiResult.suggestedSeverity && (
                     <div>
@@ -249,10 +249,10 @@ export default function AlertDetailPage() {
                   )}
                   {aiResult.recommendations?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Recommandations</p>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wider">Recommandations</p>
                       <ol className="space-y-1">
                         {aiResult.recommendations.map((r, i) => (
-                          <li key={i} className="text-sm text-gray-300 flex gap-2">
+                          <li key={i} className="text-sm text-gray-600 flex gap-2">
                             <span className="text-purple-400 font-bold flex-shrink-0">{i + 1}.</span>
                             {r}
                           </li>
@@ -262,10 +262,10 @@ export default function AlertDetailPage() {
                   )}
                   {aiResult.investigationQuestions?.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Questions d'investigation</p>
+                      <p className="text-xs font-medium text-gray-500 mb-2 uppercase tracking-wider">Questions d'investigation</p>
                       <ul className="space-y-1">
                         {aiResult.investigationQuestions.map((q, i) => (
-                          <li key={i} className="text-sm text-gray-300 flex gap-2">
+                          <li key={i} className="text-sm text-gray-600 flex gap-2">
                             <span className="text-cyan-400 flex-shrink-0">?</span>
                             {q}
                           </li>
@@ -282,8 +282,8 @@ export default function AlertDetailPage() {
         {/* Sidebar */}
         <div className="space-y-5">
           {/* Status update */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-            <h3 className="text-sm font-semibold text-gray-300 mb-3">Statut</h3>
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-600 mb-3">Statut</h3>
             <div className="space-y-2">
               {STATUSES.map((s) => (
                 <button
@@ -292,11 +292,11 @@ export default function AlertDetailPage() {
                   disabled={updatingStatus || alert.status === s}
                   className={`w-full rounded-lg px-3 py-2 text-sm font-medium text-left transition-colors disabled:cursor-not-allowed ${
                     alert.status === s
-                      ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30'
-                      : 'border border-gray-700/60 text-gray-400 hover:bg-gray-700/40 hover:text-white disabled:opacity-50'
+                      ? 'bg-orange-100 text-orange-500 border border-orange-500/30'
+                      : 'border border-gray-200 text-gray-500 hover:bg-gray-100/40 hover:text-white disabled:opacity-50'
                   }`}
                 >
-                  {alert.status === s && <CheckCircle className="h-3.5 w-3.5 inline mr-2 text-violet-400" />}
+                  {alert.status === s && <CheckCircle className="h-3.5 w-3.5 inline mr-2 text-orange-500" />}
                   {STATUS_LABELS[s]}
                 </button>
               ))}
@@ -304,11 +304,11 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Assign */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-            <h3 className="text-sm font-semibold text-gray-300 mb-3">Assigné à</h3>
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-600 mb-3">Assigné à</h3>
             {alert.assignedTo ? (
-              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-gray-700/40">
-                <div className="h-7 w-7 rounded-full bg-violet-500/20 flex items-center justify-center text-xs font-bold text-violet-400">
+              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-gray-100/40">
+                <div className="h-7 w-7 rounded-full bg-orange-100 flex items-center justify-center text-xs font-bold text-orange-500">
                   {(alert.assignedTo.name || 'U').charAt(0)}
                 </div>
                 <div>
@@ -322,7 +322,7 @@ export default function AlertDetailPage() {
             <select
               onChange={(e) => handleAssign(e.target.value)}
               disabled={assigning}
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-600 focus:border-orange-500 focus:outline-none"
             >
               <option value="">Assigner à...</option>
               {analysts.map((a) => (
@@ -332,8 +332,8 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Metadata */}
-          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
-            <h3 className="text-sm font-semibold text-gray-300 mb-4">Métadonnées</h3>
+          <div className="rounded-lg border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-600 mb-4">Métadonnées</h3>
             <div className="space-y-3 text-sm">
               <MetaRow label="ID" value={alert._id?.slice(-8)} mono />
               <MetaRow label="Source" value={alert.source || '—'} />
@@ -345,7 +345,7 @@ export default function AlertDetailPage() {
 
           {/* Related incident */}
           {alert.incidentId && (
-            <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-5">
+            <div className="rounded-lg border border-orange-500/30 bg-orange-500/5 p-5">
               <h3 className="text-sm font-semibold text-orange-300 mb-3">Incident lié</h3>
               <Link
                 to={`/incidents/${alert.incidentId._id || alert.incidentId}`}
@@ -378,7 +378,7 @@ function InfoField({ icon: Icon, label, value, mono }) {
         {Icon && <Icon className="h-3 w-3" />}
         {label}
       </p>
-      <p className={`text-sm text-gray-200 ${mono ? 'font-mono' : ''}`}>
+      <p className={`text-sm text-gray-800 ${mono ? 'font-mono' : ''}`}>
         {value || '—'}
       </p>
     </div>
@@ -389,7 +389,7 @@ function MetaRow({ label, value, mono }) {
   return (
     <div className="flex items-center justify-between gap-2">
       <span className="text-gray-500">{label}</span>
-      <span className={`text-gray-300 ${mono ? 'font-mono text-xs' : ''} text-right`}>{value}</span>
+      <span className={`text-gray-600 ${mono ? 'font-mono text-xs' : ''} text-right`}>{value}</span>
     </div>
   );
 }
@@ -422,37 +422,37 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-2xl border border-gray-700/60 bg-gray-800 shadow-2xl">
-        <div className="flex items-center justify-between p-5 border-b border-gray-700/60">
+      <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white shadow-2xl">
+        <div className="flex items-center justify-between p-5 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-white">Convertir en Incident</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-white text-xl leading-none">&times;</button>
         </div>
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {error && <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-3 py-2 text-sm text-red-400">{error}</div>}
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Titre de l'incident *</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Titre de l'incident *</label>
             <input
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-gray-400 mb-1.5">Description</label>
+            <label className="block text-xs font-medium text-gray-500 mb-1.5">Description</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
               rows={3}
-              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none resize-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none resize-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Sévérité</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Sévérité</label>
               <select
                 value={form.severity}
                 onChange={(e) => setForm((p) => ({ ...p, severity: e.target.value }))}
-                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
               >
                 {['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map((s) => (
                   <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>
@@ -460,18 +460,18 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-400 mb-1.5">Priorité</label>
+              <label className="block text-xs font-medium text-gray-500 mb-1.5">Priorité</label>
               <select
                 value={form.priority}
                 onChange={(e) => setForm((p) => ({ ...p, priority: e.target.value }))}
-                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
               >
                 {['P1', 'P2', 'P3', 'P4'].map((p) => <option key={p} value={p}>{p}</option>)}
               </select>
             </div>
           </div>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-gray-700/60 py-2 text-sm text-gray-400 hover:text-white transition-colors">
+            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-gray-200 py-2 text-sm text-gray-500 hover:text-white transition-colors">
               Annuler
             </button>
             <button type="submit" disabled={loading} className="flex-1 rounded-lg bg-orange-500 py-2 text-sm font-semibold text-white hover:bg-orange-400 disabled:opacity-60 transition-colors">

@@ -63,20 +63,20 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="rounded-2xl border border-[#243044] bg-[#111827] p-8 text-center">
+      <div className="rounded-2xl border border-[#243044] bg-white p-8 text-center">
         <div className="flex justify-center mb-4">
           <CheckCircle className="h-12 w-12 text-green-400" />
         </div>
         <h2 className="text-xl font-bold text-white mb-2">Compte créé !</h2>
-        <p className="text-sm text-gray-400">Redirection vers la page de connexion...</p>
+        <p className="text-sm text-gray-500">Redirection vers la page de connexion...</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-[#243044] bg-[#111827] p-8 shadow-2xl">
+    <div className="rounded-2xl border border-[#243044] bg-white p-8 shadow-2xl">
       <h2 className="text-xl font-bold text-white mb-1">Créer un compte</h2>
-      <p className="text-sm text-gray-400 mb-6">Rejoignez le Centre Opérationnel de Sécurité</p>
+      <p className="text-sm text-gray-500 mb-6">Rejoignez le Centre Opérationnel de Sécurité</p>
 
       {error && (
         <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
@@ -87,7 +87,7 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Nom complet <span className="text-red-400">*</span>
           </label>
           <input
@@ -96,12 +96,12 @@ export default function RegisterPage() {
             value={form.name}
             onChange={handleChange}
             placeholder="Jean Dupont"
-            className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+            className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Adresse e-mail <span className="text-red-400">*</span>
           </label>
           <input
@@ -110,38 +110,38 @@ export default function RegisterPage() {
             value={form.email}
             onChange={handleChange}
             placeholder="votre@email.com"
-            className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+            className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Rôle</label>
+            <label className="block text-sm font-medium text-gray-600 mb-1.5">Rôle</label>
             <select
               name="role"
               value={form.role}
               onChange={handleChange}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white focus:border-[#3B82F6] focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white focus:border-[#3B82F6] focus:outline-none transition-colors"
             >
               <option value="VIEWER">Observateur</option>
               <option value="SOC_ANALYST">Analyste SOC</option>
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Département</label>
+            <label className="block text-sm font-medium text-gray-600 mb-1.5">Département</label>
             <input
               type="text"
               name="department"
               value={form.department}
               onChange={handleChange}
               placeholder="SOC, IT..."
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none transition-colors"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none transition-colors"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Mot de passe <span className="text-red-400">*</span>
           </label>
           <div className="relative">
@@ -151,12 +151,12 @@ export default function RegisterPage() {
               value={form.password}
               onChange={handleChange}
               placeholder="Minimum 8 caractères"
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 pr-11 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 pr-11 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 transition-colors"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -164,7 +164,7 @@ export default function RegisterPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-gray-600 mb-1.5">
             Confirmer le mot de passe <span className="text-red-400">*</span>
           </label>
           <input
@@ -173,7 +173,7 @@ export default function RegisterPage() {
             value={form.confirmPassword}
             onChange={handleChange}
             placeholder="••••••••"
-            className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+            className="w-full rounded-lg border border-[#243044] bg-gray-50 px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
           />
         </div>
 

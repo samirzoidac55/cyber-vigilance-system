@@ -1,139 +1,68 @@
-// Groups alerts by shared hostname, username, or category to surface related events
+// Regroupe les alertes récentes par hostname ou username commun
 
-// Correlate a list of alerts and return groupings with suggested incident titles
 export const correlateAlerts = (alerts) => {
   const groups = [];
   const processed = new Set();
 
-  // --- Group by hostname ---
+  // groupe par hostname (au moins 2 alertes sur le même hôte)
   const byHostname = {};
-  alerts.forEach((a) => {
+  alerts.forEach(a => {
     if (a.hostname) {
-      if (!byHostname[a.hostname]) byHostname[a.hostname] = [];
+      byHostname[a.hostname] = byHostname[a.hostname] || [];
       byHostname[a.hostname].push(a);
     }
   });
 
-  Object.entries(byHostname).forEach(([hostname, groupAlerts]) => {
-    if (groupAlerts.length >= 2) {
-      const ids = groupAlerts.map((a) => a._id.toString());
-      const alreadyGrouped = ids.some((id) => processed.has(id));
-      if (!alreadyGrouped) {
-        ids.forEach((id) => processed.add(id));
-        groups.push({
-          id: `grp-host-${hostname}`,
-          type: 'hostname',
-          label: `Hôte commun: ${hostname}`,
-          alerts: groupAlerts,
-          suggestedIncidentTitle: `Incident multi-alertes sur ${hostname}`,
-        });
-      }
+  for (const [hostname, group] of Object.entries(byHostname)) {
+    if (group.length >= 2) {
+      group.forEach(a => processed.add(a._id.toString()));
+      groups.push({
+        id: `grp-${hostname}`,
+        type: 'hostname',
+        label: `Hôte: ${hostname}`,
+        alerts: group,
+        suggestedIncidentTitle: `Incidents multiples sur ${hostname}`,
+      });
     }
-  });
+  }
 
-  // --- Group by username ---
+  // groupe par username (alertes pas déjà groupées)
   const byUsername = {};
-  alerts.forEach((a) => {
-    if (a.username) {
-      if (!byUsername[a.username]) byUsername[a.username] = [];
+  alerts.forEach(a => {
+    if (a.username && !processed.has(a._id.toString())) {
+      byUsername[a.username] = byUsername[a.username] || [];
       byUsername[a.username].push(a);
     }
   });
 
-  Object.entries(byUsername).forEach(([username, groupAlerts]) => {
-    if (groupAlerts.length >= 2) {
-      const ids = groupAlerts.map((a) => a._id.toString());
-      const alreadyGrouped = ids.some((id) => processed.has(id));
-      if (!alreadyGrouped) {
-        ids.forEach((id) => processed.add(id));
-        groups.push({
-          id: `grp-user-${username}`,
-          type: 'username',
-          label: `Utilisateur commun: ${username}`,
-          alerts: groupAlerts,
-          suggestedIncidentTitle: `Activité suspecte du compte ${username}`,
-        });
-      }
+  for (const [username, group] of Object.entries(byUsername)) {
+    if (group.length >= 2) {
+      group.forEach(a => processed.add(a._id.toString()));
+      groups.push({
+        id: `grp-user-${username}`,
+        type: 'username',
+        label: `Utilisateur: ${username}`,
+        alerts: group,
+        suggestedIncidentTitle: `Activité suspecte du compte ${username}`,
+      });
     }
-  });
-
-  // --- Group by category (requires at least 3 alerts) ---
-  const byCategory = {};
-  alerts.forEach((a) => {
-    if (!byCategory[a.category]) byCategory[a.category] = [];
-    byCategory[a.category].push(a);
-  });
-
-  Object.entries(byCategory).forEach(([category, groupAlerts]) => {
-    if (groupAlerts.length >= 3) {
-      const ids = groupAlerts.map((a) => a._id.toString());
-      const ungrouped = ids.filter((id) => !processed.has(id));
-      if (ungrouped.length >= 2) {
-        ungrouped.forEach((id) => processed.add(id));
-        const ungroupedAlerts = groupAlerts.filter((a) =>
-          ungrouped.includes(a._id.toString())
-        );
-        groups.push({
-          id: `grp-cat-${category}`,
-          type: 'category',
-          label: `Catégorie: ${category}`,
-          alerts: ungroupedAlerts,
-          suggestedIncidentTitle: `Vague d'alertes ${category} détectée`,
-        });
-      }
-    }
-  });
+  }
 
   return { groups, totalCorrelated: processed.size };
 };
 
-// Build React Flow-compatible node/edge graph from correlation groups
 export const buildCorrelationGraph = (groups) => {
   const nodes = [];
   const edges = [];
 
-  const nodeX = 100;
+  groups.forEach(group => {
+    // noeud central du groupe
+    nodes.push({ id: group.id, data: { label: group.label, type: group.type }, type: 'group', position: { x: 0, y: 0 } });
 
-  groups.forEach((group, gi) => {
-    const groupNodeId = group.id;
-
-    // Group node — represents the correlation cluster
-    nodes.push({
-      id: groupNodeId,
-      type: 'group',
-      position: { x: nodeX + gi * 300, y: 50 },
-      data: {
-        label: group.label,
-        type: group.type,
-        alertCount: group.alerts.length,
-      },
-    });
-
-    // Individual alert nodes connected to the group
-    group.alerts.forEach((alert, ai) => {
-      const alertNodeId = `alert-${alert._id}`;
-      nodes.push({
-        id: alertNodeId,
-        type: 'alert',
-        position: {
-          x: nodeX + gi * 300 + (ai - group.alerts.length / 2) * 150,
-          y: 200,
-        },
-        data: {
-          label:
-            alert.title.substring(0, 30) + (alert.title.length > 30 ? '...' : ''),
-          severity: alert.severity,
-          alertId: alert.alertId,
-          id: alert._id,
-        },
-      });
-
-      edges.push({
-        id: `edge-${groupNodeId}-${alertNodeId}`,
-        source: groupNodeId,
-        target: alertNodeId,
-        type: 'smoothstep',
-      });
+    group.alerts.forEach(alert => {
+      const nodeId = alert._id.toString();
+      nodes.push({ id: nodeId, data: { label: alert.title, severity: alert.severity }, type: 'alert', position: { x: 0, y: 0 } });
+      edges.push({ id: `${group.id}-${nodeId}`, source: group.id, target: nodeId });
     });
   });
 
