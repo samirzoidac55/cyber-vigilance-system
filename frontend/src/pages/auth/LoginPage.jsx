@@ -35,13 +35,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#243044] bg-[#111827] p-8 shadow-2xl">
-      <h2 className="text-xl font-bold text-white mb-1">Connexion</h2>
-      <p className="text-sm text-gray-400 mb-6">Accédez à votre tableau de bord SOC</p>
+    <div className="bg-gray-800 shadow-xs rounded-2xl p-8">
+      <h2 className="text-xl font-bold text-gray-100 mb-1">Connexion</h2>
+      <p className="text-sm text-gray-500 mb-6">Accédez à votre tableau de bord SOC</p>
 
       {error && (
         <div className="mb-4 flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
-          <AlertCircle className="h-4 w-4 mt-0.5 flex-shrink-0" />
+          <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
           {error}
         </div>
       )}
@@ -56,7 +56,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="votre@email.com"
-            className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+            className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-4 py-2.5 text-sm text-gray-100 placeholder-gray-600 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/30 transition-colors"
             autoComplete="email"
           />
         </div>
@@ -71,7 +71,7 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-4 py-2.5 pr-11 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]/30 transition-colors"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-4 py-2.5 pr-11 text-sm text-gray-100 placeholder-gray-600 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500/30 transition-colors"
               autoComplete="current-password"
             />
             <button
@@ -87,7 +87,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors mt-2"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-60 disabled:cursor-not-allowed transition-colors mt-2"
         >
           {loading ? (
             <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -100,7 +100,7 @@ export default function LoginPage() {
 
       <p className="mt-6 text-center text-sm text-gray-500">
         Pas encore de compte ?{' '}
-        <Link to="/register" className="text-blue-400 hover:text-blue-300 font-medium transition-colors">
+        <Link to="/register" className="text-violet-400 hover:text-violet-300 font-medium transition-colors">
           Créer un compte
         </Link>
       </p>

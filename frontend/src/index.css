@@ -2,15 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-* { box-sizing: border-box; }
-body { background-color: #080D16; color: #F9FAFB; font-family: 'Inter', sans-serif; margin: 0; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #0D1321; }
-::-webkit-scrollbar-thumb { background: #243044; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3B82F6; }
+/* Force dark mode */
+:root { color-scheme: dark; }
 
-.skeleton { background: linear-gradient(90deg, #111827 25%, #1F2937 50%, #111827 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@layer base {
+  body {
+    @apply bg-gray-900 text-gray-100;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
 
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { @apply bg-gray-900; }
+::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded; }
+::-webkit-scrollbar-thumb:hover { @apply bg-violet-500; }
+
+/* No scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Sidebar expand/collapse (from Cruip Mosaic) */
+@media (min-width: 1024px) {
+  body.sidebar-expanded .sidebar-expanded\:\!w-64 { width: 16rem !important; }
+  body.sidebar-expanded .sidebar-expanded\:opacity-100 { opacity: 1 !important; }
+  body.sidebar-expanded .sidebar-expanded\:block { display: block !important; }
+  body.sidebar-expanded .sidebar-expanded\:hidden { display: none !important; }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Table row flash on new alert */
+@keyframes flashRow {
+  0%   { background-color: rgba(132, 112, 255, 0.15); }
+  100% { background-color: transparent; }
+}
 .alert-new-row { animation: flashRow 2s ease-out; }
-@keyframes flashRow { 0% { background-color: rgba(59, 130, 246, 0.2); } 100% { background-color: transparent; } }
+
+/* Transition duration */
+.duration-200 { transition-duration: 200ms; }

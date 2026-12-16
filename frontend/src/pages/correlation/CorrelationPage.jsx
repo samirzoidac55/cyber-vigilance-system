@@ -71,9 +71,9 @@ export default function CorrelationPage() {
   if (loading) {
     return (
       <div className="space-y-4 animate-pulse">
-        <div className="h-16 rounded-xl bg-[#111827]" />
-        <div className="flex gap-2">{[1,2,3].map(i => <div key={i} className="h-9 w-28 rounded-lg bg-[#111827]" />)}</div>
-        {[1,2,3].map(i => <div key={i} className="h-24 rounded-xl bg-[#111827]" />)}
+        <div className="h-16 rounded-xl bg-gray-800" />
+        <div className="flex gap-2">{[1,2,3].map(i => <div key={i} className="h-9 w-28 rounded-lg bg-gray-800" />)}</div>
+        {[1,2,3].map(i => <div key={i} className="h-24 rounded-xl bg-gray-800" />)}
       </div>
     );
   }
@@ -92,21 +92,21 @@ export default function CorrelationPage() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex items-center gap-4">
-            <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3">
-              <Network className="h-6 w-6 text-blue-400" />
+            <div className="rounded-xl border border-violet-500/30 bg-blue-500/10 p-3">
+              <Network className="h-6 w-6 text-violet-400" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-white">Analyse de Corrélation</h2>
               <p className="text-sm text-gray-400 mt-0.5">
                 {totalAlerts} alerte{totalAlerts !== 1 ? 's' : ''} analysée{totalAlerts !== 1 ? 's' : ''} —{' '}
-                <span className="text-blue-400 font-medium">{groups.length} groupe{groups.length !== 1 ? 's' : ''} trouvé{groups.length !== 1 ? 's' : ''}</span>
+                <span className="text-violet-400 font-medium">{groups.length} groupe{groups.length !== 1 ? 's' : ''} trouvé{groups.length !== 1 ? 's' : ''}</span>
               </p>
             </div>
           </div>
-          <button onClick={fetchCorrelation} className="flex items-center gap-2 rounded-lg border border-[#243044] px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors">
+          <button onClick={fetchCorrelation} className="flex items-center gap-2 rounded-lg border border-gray-700/60 px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors">
             <RefreshCw className="h-4 w-4" /> Actualiser
           </button>
         </div>
@@ -120,7 +120,7 @@ export default function CorrelationPage() {
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               activeTab === tab.id
                 ? 'bg-blue-600 text-white'
-                : 'border border-[#243044] bg-[#111827] text-gray-400 hover:text-white'
+                : 'border border-gray-700/60 bg-gray-800 text-gray-400 hover:text-white'
             }`}
           >
             {tab.label}
@@ -139,7 +139,7 @@ export default function CorrelationPage() {
             const isCreating = creating[key];
 
             return (
-              <div key={key} className="rounded-xl border border-[#243044] bg-[#111827] overflow-hidden">
+              <div key={key} className="rounded-xl border border-gray-700/60 bg-gray-800 overflow-hidden">
                 <div
                   className="flex items-center justify-between p-4 cursor-pointer hover:bg-white/2 transition-colors"
                   onClick={() => toggleGroup(key)}
@@ -148,7 +148,7 @@ export default function CorrelationPage() {
                     {isExpanded ? <ChevronDown className="h-4 w-4 text-gray-500" /> : <ChevronRight className="h-4 w-4 text-gray-500" />}
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-semibold text-white">{key || 'N/A'}</span>
-                      <span className="rounded-full bg-blue-500/20 px-2 py-0.5 text-xs font-medium text-blue-400">
+                      <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-xs font-medium text-violet-400">
                         {alertCount} alerte{alertCount !== 1 ? 's' : ''}
                       </span>
                       {group.alerts?.[0]?.severity && <SeverityBadge severity={group.alerts[0].severity} />}
@@ -167,7 +167,7 @@ export default function CorrelationPage() {
                 </div>
 
                 {isExpanded && (
-                  <div className="border-t border-[#243044] divide-y divide-[#243044]/50">
+                  <div className="border-t border-gray-700/60 divide-y divide-[#243044]/50">
                     {(group.alerts || []).map((alert, i) => (
                       <div
                         key={alert._id || i}

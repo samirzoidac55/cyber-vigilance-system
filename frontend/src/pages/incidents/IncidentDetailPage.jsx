@@ -83,7 +83,7 @@ export default function IncidentDetailPage() {
     <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-8 text-center text-red-400">
       <AlertTriangle className="h-8 w-8 mx-auto mb-2" />
       <p>{error}</p>
-      <button onClick={() => navigate('/incidents')} className="mt-3 text-sm text-blue-400 hover:underline">
+      <button onClick={() => navigate('/incidents')} className="mt-3 text-sm text-violet-400 hover:underline">
         Retour aux incidents
       </button>
     </div>
@@ -99,7 +99,7 @@ export default function IncidentDetailPage() {
           <ArrowLeft className="h-4 w-4" /> Retour aux incidents
         </button>
         <div className="flex flex-wrap items-start gap-3 mb-2">
-          <span className="text-xs text-blue-400 font-mono font-medium bg-blue-500/10 border border-blue-500/20 rounded-full px-2 py-0.5">
+          <span className="text-xs text-violet-400 font-mono font-medium bg-blue-500/10 border border-blue-500/20 rounded-full px-2 py-0.5">
             {incident.reference || `INC-${incident._id?.slice(-6).toUpperCase()}`}
           </span>
           <SeverityBadge severity={incident.severity} />
@@ -115,7 +115,7 @@ export default function IncidentDetailPage() {
       </div>
 
       {/* Status transition bar */}
-      <div className="rounded-xl border border-[#243044] bg-[#111827] p-4">
+      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-4">
         <p className="text-xs text-gray-500 mb-3 font-medium uppercase tracking-wider">Progression</p>
         <div className="flex items-center gap-1 overflow-x-auto">
           {STATUS_FLOW.map((s, idx) => (
@@ -128,7 +128,7 @@ export default function IncidentDetailPage() {
                     ? 'bg-blue-600 text-white'
                     : idx < currentStatusIdx
                     ? 'bg-green-500/10 text-green-400 border border-green-500/20'
-                    : 'border border-[#243044] text-gray-500 hover:bg-white/5 hover:text-white disabled:opacity-50'
+                    : 'border border-gray-700/60 text-gray-500 hover:bg-white/5 hover:text-white disabled:opacity-50'
                 }`}
               >
                 {idx < currentStatusIdx && <CheckCircle className="h-3 w-3 inline mr-1" />}
@@ -143,7 +143,7 @@ export default function IncidentDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Left column */}
         <div className="lg:col-span-2 space-y-6">
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Description</h3>
             <p className="text-sm text-gray-400 leading-relaxed whitespace-pre-wrap">
               {incident.description || 'Aucune description fournie.'}
@@ -151,14 +151,14 @@ export default function IncidentDetailPage() {
           </div>
 
           {incident.alerts?.length > 0 && (
-            <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+            <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
               <h3 className="text-sm font-semibold text-gray-300 mb-3">Alertes associées ({incident.alerts.length})</h3>
               <div className="flex flex-wrap gap-2">
                 {incident.alerts.map(alert => (
                   <button
                     key={alert._id || alert}
                     onClick={() => navigate(`/alerts/${alert._id || alert}`)}
-                    className="flex items-center gap-1.5 rounded-lg border border-[#243044] bg-[#1F2937] px-3 py-1.5 text-xs text-gray-300 hover:border-blue-500/50 hover:text-blue-400 transition-colors"
+                    className="flex items-center gap-1.5 rounded-lg border border-gray-700/60 bg-gray-700/40 px-3 py-1.5 text-xs text-gray-300 hover:border-blue-500/50 hover:text-violet-400 transition-colors"
                   >
                     <Shield className="h-3 w-3" />
                     {alert.title ? alert.title.slice(0, 35) + (alert.title.length > 35 ? '…' : '') : `Alerte ${(alert._id || alert).slice(-6)}`}
@@ -176,14 +176,14 @@ export default function IncidentDetailPage() {
           )}
 
           {incident.timeline?.length > 0 && (
-            <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+            <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
               <h3 className="text-sm font-semibold text-gray-300 mb-4">Chronologie</h3>
               <div className="relative pl-5">
                 <div className="absolute left-1.5 top-0 bottom-0 w-px bg-[#243044]" />
                 <div className="space-y-5">
                   {incident.timeline.map((entry, i) => (
                     <div key={i} className="relative flex gap-3">
-                      <div className="absolute -left-[15px] mt-0.5 h-3 w-3 rounded-full border-2 border-blue-500 bg-[#111827]" />
+                      <div className="absolute -left-[15px] mt-0.5 h-3 w-3 rounded-full border-2 border-blue-500 bg-gray-800" />
                       <div>
                         <p className="text-sm font-medium text-gray-200">{entry.action || entry.event}</p>
                         {entry.description && <p className="text-xs text-gray-500 mt-0.5">{entry.description}</p>}
@@ -197,7 +197,7 @@ export default function IncidentDetailPage() {
           )}
 
           {/* Comments */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-4">Commentaires ({incident.comments?.length || 0})</h3>
             <div className="space-y-4 mb-5">
               {(incident.comments || []).length === 0 ? (
@@ -205,10 +205,10 @@ export default function IncidentDetailPage() {
               ) : (
                 (incident.comments || []).map((c, i) => (
                   <div key={c._id || i} className="flex gap-3">
-                    <div className="h-7 w-7 shrink-0 rounded-full bg-blue-500/20 flex items-center justify-center text-xs font-bold text-blue-400">
+                    <div className="h-7 w-7 shrink-0 rounded-full bg-violet-500/20 flex items-center justify-center text-xs font-bold text-violet-400">
                       {(c.user?.name || c.author?.name || 'U').charAt(0)}
                     </div>
-                    <div className="flex-1 rounded-lg border border-[#243044] bg-[#1F2937] px-3 py-2">
+                    <div className="flex-1 rounded-lg border border-gray-700/60 bg-gray-700/40 px-3 py-2">
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-xs font-medium text-gray-300">{c.user?.name || c.author?.name || 'Anonyme'}</span>
                         <span className="text-xs text-gray-600">{timeAgo(c.createdAt)}</span>
@@ -224,12 +224,12 @@ export default function IncidentDetailPage() {
                 value={comment}
                 onChange={e => setComment(e.target.value)}
                 placeholder="Ajouter un commentaire..."
-                className="flex-1 rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-blue-500 focus:outline-none"
+                className="flex-1 rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={submittingComment || !comment.trim()}
-                className="rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-500 disabled:opacity-50 transition-colors"
+                className="rounded-lg bg-blue-600 p-2.5 text-white hover:bg-violet-500 disabled:opacity-50 transition-colors"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -239,7 +239,7 @@ export default function IncidentDetailPage() {
 
         {/* Right column */}
         <div className="space-y-5">
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">SLA</h3>
             <div className="flex items-center gap-2">
               <Clock className={`h-4 w-4 ${sla.color}`} />
@@ -250,11 +250,11 @@ export default function IncidentDetailPage() {
             )}
           </div>
 
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Responsable</h3>
             {incident.assignedTo ? (
-              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-[#1F2937]">
-                <div className="h-7 w-7 rounded-full bg-blue-500/20 flex items-center justify-center text-xs font-bold text-blue-400">
+              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-gray-700/40">
+                <div className="h-7 w-7 rounded-full bg-violet-500/20 flex items-center justify-center text-xs font-bold text-violet-400">
                   {(incident.assignedTo.name || 'U').charAt(0)}
                 </div>
                 <div>
@@ -267,14 +267,14 @@ export default function IncidentDetailPage() {
             )}
             <select
               onChange={e => handleAssign(e.target.value)}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-gray-300 focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Réassigner à...</option>
               {analysts.map(a => <option key={a._id} value={a._id}>{a.name}</option>)}
             </select>
           </div>
 
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-4">Métadonnées</h3>
             <div className="space-y-3 text-sm">
               {[

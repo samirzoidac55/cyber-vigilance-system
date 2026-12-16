@@ -18,7 +18,7 @@ const TYPE_ICONS = {
 const TYPE_COLORS = {
   ALERT: 'text-red-400 bg-red-500/10',
   INCIDENT: 'text-orange-400 bg-orange-500/10',
-  INFO: 'text-blue-400 bg-blue-500/10',
+  INFO: 'text-violet-400 bg-blue-500/10',
   WARNING: 'text-yellow-400 bg-yellow-500/10',
 };
 
@@ -87,7 +87,7 @@ export default function NotificationsPage() {
         {unreadCount > 0 && (
           <button
             onClick={handleMarkAllRead}
-            className="flex items-center gap-2 rounded-lg border border-[#243044] bg-[#111827] px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 rounded-lg border border-gray-700/60 bg-gray-800 px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
           >
             <CheckCheck className="h-4 w-4" />
             Tout marquer comme lu
@@ -107,7 +107,7 @@ export default function NotificationsPage() {
             className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
               filter === opt.id
                 ? 'bg-blue-600 text-white'
-                : 'border border-[#243044] bg-[#111827] text-gray-400 hover:text-white'
+                : 'border border-gray-700/60 bg-gray-800 text-gray-400 hover:text-white'
             }`}
           >
             {opt.label}
@@ -116,10 +116,10 @@ export default function NotificationsPage() {
       </div>
 
       {/* Notification list */}
-      <div className="rounded-xl border border-[#243044] bg-[#111827] overflow-hidden">
+      <div className="rounded-xl border border-gray-700/60 bg-gray-800 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-16">
-            <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#243044] border-t-blue-400" />
+            <span className="h-8 w-8 animate-spin rounded-full border-2 border-gray-700/60 border-t-blue-400" />
           </div>
         ) : notifications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 text-gray-600">
@@ -175,20 +175,20 @@ export default function NotificationsPage() {
         )}
 
         {pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-[#243044] px-5 py-3">
+          <div className="flex items-center justify-between border-t border-gray-700/60 px-5 py-3">
             <p className="text-xs text-gray-500">Page {pagination.page} sur {pagination.totalPages}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => fetchNotifications(pagination.page - 1)}
                 disabled={pagination.page <= 1}
-                className="rounded-lg border border-[#243044] p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
+                className="rounded-lg border border-gray-700/60 p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={() => fetchNotifications(pagination.page + 1)}
                 disabled={pagination.page >= pagination.totalPages}
-                className="rounded-lg border border-[#243044] p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
+                className="rounded-lg border border-gray-700/60 p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

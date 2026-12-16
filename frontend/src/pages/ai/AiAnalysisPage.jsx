@@ -60,8 +60,8 @@ export default function AiAnalysisPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Alert selector */}
-        <div className="rounded-xl border border-[#243044] bg-[#111827]">
-          <div className="border-b border-[#243044] p-4">
+        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
+          <div className="border-b border-gray-700/60 p-4">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Sélectionner une alerte</h3>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
@@ -70,14 +70,14 @@ export default function AiAnalysisPage() {
                 placeholder="Rechercher des alertes..."
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] pl-9 pr-3 py-2 text-sm text-white placeholder-gray-600 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 pl-9 pr-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
               />
             </div>
           </div>
           <div className="overflow-y-auto max-h-[400px] divide-y divide-[#243044]/50">
             {loadingAlerts ? (
               <div className="flex items-center justify-center py-12">
-                <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#243044] border-t-blue-400" />
+                <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-700/60 border-t-blue-400" />
               </div>
             ) : alerts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-gray-600">
@@ -106,8 +106,8 @@ export default function AiAnalysisPage() {
         </div>
 
         {/* Analysis result */}
-        <div className="rounded-xl border border-[#243044] bg-[#111827]">
-          <div className="flex items-center gap-2 border-b border-[#243044] p-4">
+        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
+          <div className="flex items-center gap-2 border-b border-gray-700/60 p-4">
             <Brain className="h-5 w-5 text-purple-400" />
             <h3 className="text-sm font-semibold text-gray-300">Résultat de l'analyse</h3>
           </div>
@@ -226,8 +226,8 @@ export default function AiAnalysisPage() {
 
       {/* History */}
       {history.length > 0 && (
-        <div className="rounded-xl border border-[#243044] bg-[#111827]">
-          <div className="border-b border-[#243044] px-5 py-4">
+        <div className="rounded-xl border border-gray-700/60 bg-gray-800">
+          <div className="border-b border-gray-700/60 px-5 py-4">
             <h3 className="text-sm font-semibold text-gray-300">Historique des analyses ({history.length})</h3>
           </div>
           <div className="divide-y divide-[#243044]/50">

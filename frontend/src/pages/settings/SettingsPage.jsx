@@ -87,7 +87,7 @@ export default function SettingsPage() {
           type="number"
           value={val || 0}
           onChange={e => handleValueChange(setting.key, Number(e.target.value))}
-          className="w-40 rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+          className="w-40 rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
         />
       );
     }
@@ -97,7 +97,7 @@ export default function SettingsPage() {
         <select
           value={val || ''}
           onChange={e => handleValueChange(setting.key, e.target.value)}
-          className="rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+          className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
         >
           {setting.options.map(opt => (
             <option key={opt.value || opt} value={opt.value || opt}>{opt.label || opt}</option>
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           value={val || ''}
           onChange={e => handleValueChange(setting.key, e.target.value)}
           rows={3}
-          className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none resize-none"
+          className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none resize-none"
         />
       );
     }
@@ -122,7 +122,7 @@ export default function SettingsPage() {
         type="text"
         value={val || ''}
         onChange={e => handleValueChange(setting.key, e.target.value)}
-        className="w-full max-w-sm rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+        className="w-full max-w-sm rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
       />
     );
   };
@@ -130,11 +130,11 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="space-y-4 animate-pulse">
-        <div className="h-8 w-48 rounded-lg bg-[#111827]" />
+        <div className="h-8 w-48 rounded-lg bg-gray-800" />
         {[1, 2, 3].map(i => (
-          <div key={i} className="rounded-xl border border-[#243044] bg-[#111827] p-5">
-            <div className="h-5 w-32 rounded bg-[#1F2937] mb-4" />
-            {[1, 2, 3].map(j => <div key={j} className="h-12 rounded-lg bg-[#1F2937] mb-3" />)}
+          <div key={i} className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
+            <div className="h-5 w-32 rounded bg-gray-700/40 mb-4" />
+            {[1, 2, 3].map(j => <div key={j} className="h-12 rounded-lg bg-gray-700/40 mb-3" />)}
           </div>
         ))}
       </div>
@@ -148,10 +148,10 @@ export default function SettingsPage() {
           <h1 className="text-xl font-bold text-white">Paramètres</h1>
           <p className="text-sm text-gray-400 mt-0.5">Configuration de la plateforme CVS</p>
         </div>
-        <div className="rounded-xl border border-[#243044] bg-[#111827] p-10 text-center">
+        <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-10 text-center">
           <Settings className="h-10 w-10 text-gray-600 mx-auto mb-3" />
           <p className="text-gray-400 text-sm">Aucun paramètre disponible</p>
-          <button onClick={fetchSettings} className="mt-3 rounded-lg bg-blue-600/20 px-4 py-2 text-sm text-blue-400 hover:bg-blue-600/30 transition-colors">
+          <button onClick={fetchSettings} className="mt-3 rounded-lg bg-blue-600/20 px-4 py-2 text-sm text-violet-400 hover:bg-blue-600/30 transition-colors">
             Réessayer
           </button>
         </div>
@@ -166,14 +166,14 @@ export default function SettingsPage() {
           <h1 className="text-xl font-bold text-white">Paramètres</h1>
           <p className="text-sm text-gray-400 mt-0.5">Configuration de la plateforme CVS</p>
         </div>
-        <button onClick={fetchSettings} className="flex items-center gap-2 rounded-lg border border-[#243044] px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors">
+        <button onClick={fetchSettings} className="flex items-center gap-2 rounded-lg border border-gray-700/60 px-3 py-2 text-sm text-gray-400 hover:text-white transition-colors">
           <RefreshCw className="h-4 w-4" /> Actualiser
         </button>
       </div>
 
       {Object.entries(groupedSettings).map(([category, categorySettings]) => (
-        <div key={category} className="rounded-xl border border-[#243044] bg-[#111827]">
-          <div className="border-b border-[#243044] px-5 py-4">
+        <div key={category} className="rounded-xl border border-gray-700/60 bg-gray-800">
+          <div className="border-b border-gray-700/60 px-5 py-4">
             <h3 className="text-sm font-semibold text-gray-200">
               {SETTING_CATEGORIES[category] || category}
             </h3>
@@ -202,7 +202,7 @@ export default function SettingsPage() {
                   <button
                     onClick={() => handleSave(setting)}
                     disabled={saving[setting.key] || localValues[setting.key] === setting.value}
-                    className="flex items-center gap-1.5 rounded-lg bg-blue-600/20 px-3 py-2 text-xs font-medium text-blue-400 hover:bg-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    className="flex items-center gap-1.5 rounded-lg bg-blue-600/20 px-3 py-2 text-xs font-medium text-violet-400 hover:bg-blue-600/30 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {saving[setting.key] ? (
                       <span className="h-3 w-3 animate-spin rounded-full border border-blue-400/30 border-t-blue-400" />

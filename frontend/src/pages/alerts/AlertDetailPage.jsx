@@ -103,7 +103,7 @@ export default function AlertDetailPage() {
       <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-6 text-center text-red-400">
         <AlertTriangle className="h-8 w-8 mx-auto mb-2" />
         <p>{error}</p>
-        <button onClick={() => navigate('/alerts')} className="mt-3 text-sm text-blue-400 hover:underline">
+        <button onClick={() => navigate('/alerts')} className="mt-3 text-sm text-violet-400 hover:underline">
           ← Retour aux alertes
         </button>
       </div>
@@ -162,7 +162,7 @@ export default function AlertDetailPage() {
         {/* Main content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Description */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Description</h3>
             <p className="text-sm text-gray-400 leading-relaxed">
               {alert.description || 'Aucune description fournie.'}
@@ -170,7 +170,7 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Network info */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-4">Informations Réseau</h3>
             <div className="grid grid-cols-2 gap-4">
               <InfoField icon={Globe} label="IP Source" value={alert.sourceIp} mono />
@@ -185,13 +185,13 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Notes */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-sm font-semibold text-gray-300">Notes de l'analyste</h3>
               <button
                 onClick={handleSaveNotes}
                 disabled={savingNotes}
-                className="flex items-center gap-1.5 rounded-lg bg-[#3B82F6]/20 px-3 py-1.5 text-xs text-blue-400 hover:bg-[#3B82F6]/30 disabled:opacity-60 transition-colors"
+                className="flex items-center gap-1.5 rounded-lg bg-violet-600/20 px-3 py-1.5 text-xs text-violet-400 hover:bg-violet-600/30 disabled:opacity-60 transition-colors"
               >
                 {savingNotes ? <div className="h-3 w-3 animate-spin rounded-full border border-blue-400/30 border-t-blue-400" /> : <Save className="h-3 w-3" />}
                 Sauvegarder
@@ -202,7 +202,7 @@ export default function AlertDetailPage() {
               onChange={(e) => setNotes(e.target.value)}
               rows={5}
               placeholder="Ajoutez vos notes d'investigation..."
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-[#3B82F6] focus:outline-none resize-none"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none resize-none"
             />
           </div>
 
@@ -282,7 +282,7 @@ export default function AlertDetailPage() {
         {/* Sidebar */}
         <div className="space-y-5">
           {/* Status update */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Statut</h3>
             <div className="space-y-2">
               {STATUSES.map((s) => (
@@ -292,11 +292,11 @@ export default function AlertDetailPage() {
                   disabled={updatingStatus || alert.status === s}
                   className={`w-full rounded-lg px-3 py-2 text-sm font-medium text-left transition-colors disabled:cursor-not-allowed ${
                     alert.status === s
-                      ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
-                      : 'border border-[#243044] text-gray-400 hover:bg-[#1F2937] hover:text-white disabled:opacity-50'
+                      ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30'
+                      : 'border border-gray-700/60 text-gray-400 hover:bg-gray-700/40 hover:text-white disabled:opacity-50'
                   }`}
                 >
-                  {alert.status === s && <CheckCircle className="h-3.5 w-3.5 inline mr-2 text-blue-400" />}
+                  {alert.status === s && <CheckCircle className="h-3.5 w-3.5 inline mr-2 text-violet-400" />}
                   {STATUS_LABELS[s]}
                 </button>
               ))}
@@ -304,11 +304,11 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Assign */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-3">Assigné à</h3>
             {alert.assignedTo ? (
-              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-[#1F2937]">
-                <div className="h-7 w-7 rounded-full bg-blue-500/20 flex items-center justify-center text-xs font-bold text-blue-400">
+              <div className="flex items-center gap-2 mb-3 p-2 rounded-lg bg-gray-700/40">
+                <div className="h-7 w-7 rounded-full bg-violet-500/20 flex items-center justify-center text-xs font-bold text-violet-400">
                   {(alert.assignedTo.name || 'U').charAt(0)}
                 </div>
                 <div>
@@ -322,7 +322,7 @@ export default function AlertDetailPage() {
             <select
               onChange={(e) => handleAssign(e.target.value)}
               disabled={assigning}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-gray-300 focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none"
             >
               <option value="">Assigner à...</option>
               {analysts.map((a) => (
@@ -332,7 +332,7 @@ export default function AlertDetailPage() {
           </div>
 
           {/* Metadata */}
-          <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+          <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
             <h3 className="text-sm font-semibold text-gray-300 mb-4">Métadonnées</h3>
             <div className="space-y-3 text-sm">
               <MetaRow label="ID" value={alert._id?.slice(-8)} mono />
@@ -422,8 +422,8 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md rounded-2xl border border-[#243044] bg-[#111827] shadow-2xl">
-        <div className="flex items-center justify-between p-5 border-b border-[#243044]">
+      <div className="w-full max-w-md rounded-2xl border border-gray-700/60 bg-gray-800 shadow-2xl">
+        <div className="flex items-center justify-between p-5 border-b border-gray-700/60">
           <h2 className="text-lg font-semibold text-white">Convertir en Incident</h2>
           <button onClick={onClose} className="text-gray-500 hover:text-white text-xl leading-none">&times;</button>
         </div>
@@ -434,7 +434,7 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
             <input
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
             />
           </div>
           <div>
@@ -443,7 +443,7 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
               rows={3}
-              className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none resize-none"
+              className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none resize-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -452,7 +452,7 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
               <select
                 value={form.severity}
                 onChange={(e) => setForm((p) => ({ ...p, severity: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
               >
                 {['CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map((s) => (
                   <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>
@@ -464,14 +464,14 @@ function CreateIncidentModal({ alert, onClose, onCreated }) {
               <select
                 value={form.priority}
                 onChange={(e) => setForm((p) => ({ ...p, priority: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
               >
                 {['P1', 'P2', 'P3', 'P4'].map((p) => <option key={p} value={p}>{p}</option>)}
               </select>
             </div>
           </div>
           <div className="flex gap-3 pt-2">
-            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-[#243044] py-2 text-sm text-gray-400 hover:text-white transition-colors">
+            <button type="button" onClick={onClose} className="flex-1 rounded-lg border border-gray-700/60 py-2 text-sm text-gray-400 hover:text-white transition-colors">
               Annuler
             </button>
             <button type="submit" disabled={loading} className="flex-1 rounded-lg bg-orange-500 py-2 text-sm font-semibold text-white hover:bg-orange-400 disabled:opacity-60 transition-colors">

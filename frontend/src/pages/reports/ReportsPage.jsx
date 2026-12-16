@@ -110,14 +110,14 @@ export default function ReportsPage() {
         </div>
         <button
           onClick={handleExportCSV}
-          className="flex items-center gap-2 rounded-lg border border-[#243044] bg-[#111827] px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+          className="flex items-center gap-2 rounded-lg border border-gray-700/60 bg-gray-800 px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
         >
           <Download className="h-4 w-4" /> Exporter CSV Alertes
         </button>
       </div>
 
       {/* Report generator */}
-      <div className="rounded-xl border border-[#243044] bg-[#111827] p-5">
+      <div className="rounded-xl border border-gray-700/60 bg-gray-800 p-5">
         <h3 className="text-sm font-semibold text-gray-300 mb-4">Générer un rapport</h3>
 
         {/* Tabs */}
@@ -129,7 +129,7 @@ export default function ReportsPage() {
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 activeTab === tab.id
                   ? 'bg-blue-600 text-white'
-                  : 'border border-[#243044] text-gray-400 hover:text-white'
+                  : 'border border-gray-700/60 text-gray-400 hover:text-white'
               }`}
             >
               {tab.label}
@@ -148,7 +148,7 @@ export default function ReportsPage() {
                 type="date"
                 value={form.date}
                 onChange={e => setForm(p => ({ ...p, date: e.target.value }))}
-                className="rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
               />
             </div>
           )}
@@ -161,7 +161,7 @@ export default function ReportsPage() {
                   type="date"
                   value={form.weekStart}
                   onChange={e => setForm(p => ({ ...p, weekStart: e.target.value }))}
-                  className="rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -170,7 +170,7 @@ export default function ReportsPage() {
                   type="date"
                   value={form.weekEnd}
                   onChange={e => setForm(p => ({ ...p, weekEnd: e.target.value }))}
-                  className="rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                  className="rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function ReportsPage() {
               <select
                 value={form.incidentId}
                 onChange={e => setForm(p => ({ ...p, incidentId: e.target.value }))}
-                className="w-full max-w-md rounded-lg border border-[#243044] bg-[#080D16] px-3 py-2 text-sm text-white focus:border-blue-500 focus:outline-none"
+                className="w-full max-w-md rounded-lg border border-gray-700/60 bg-gray-900 px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
               >
                 <option value="">Choisir un incident...</option>
                 {incidents.map(inc => (
@@ -209,7 +209,7 @@ export default function ReportsPage() {
           <button
             onClick={handleGenerate}
             disabled={generating || (activeTab === 'incident' && !form.incidentId)}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {generating ? (
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -222,8 +222,8 @@ export default function ReportsPage() {
       </div>
 
       {/* Past reports */}
-      <div className="rounded-xl border border-[#243044] bg-[#111827]">
-        <div className="flex items-center justify-between border-b border-[#243044] px-5 py-4">
+      <div className="rounded-xl border border-gray-700/60 bg-gray-800">
+        <div className="flex items-center justify-between border-b border-gray-700/60 px-5 py-4">
           <h3 className="text-sm font-semibold text-gray-300">Rapports générés</h3>
           <button onClick={() => fetchReports(1)} className="text-gray-500 hover:text-white transition-colors">
             <RefreshCw className="h-4 w-4" />
@@ -232,7 +232,7 @@ export default function ReportsPage() {
         <div className="divide-y divide-[#243044]/50">
           {loadingReports ? (
             <div className="flex items-center justify-center py-12">
-              <span className="h-6 w-6 animate-spin rounded-full border-2 border-[#243044] border-t-blue-400" />
+              <span className="h-6 w-6 animate-spin rounded-full border-2 border-gray-700/60 border-t-blue-400" />
             </div>
           ) : pastReports.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-gray-600">
@@ -243,8 +243,8 @@ export default function ReportsPage() {
             pastReports.map(report => (
               <div key={report._id} className="flex items-center justify-between gap-4 px-5 py-3 hover:bg-white/2 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="rounded-lg border border-[#243044] bg-[#1F2937] p-2">
-                    <FileText className="h-4 w-4 text-blue-400" />
+                  <div className="rounded-lg border border-gray-700/60 bg-gray-700/40 p-2">
+                    <FileText className="h-4 w-4 text-violet-400" />
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-200">
@@ -255,7 +255,7 @@ export default function ReportsPage() {
                 </div>
                 <button
                   onClick={() => handleDownloadReport(report)}
-                  className="flex items-center gap-1.5 rounded-lg border border-[#243044] px-3 py-1.5 text-xs text-gray-400 hover:text-white hover:border-blue-500/50 transition-colors"
+                  className="flex items-center gap-1.5 rounded-lg border border-gray-700/60 px-3 py-1.5 text-xs text-gray-400 hover:text-white hover:border-blue-500/50 transition-colors"
                 >
                   <Download className="h-3.5 w-3.5" /> Télécharger
                 </button>
@@ -264,20 +264,20 @@ export default function ReportsPage() {
           )}
         </div>
         {pagination.totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-[#243044] px-5 py-3">
+          <div className="flex items-center justify-between border-t border-gray-700/60 px-5 py-3">
             <p className="text-xs text-gray-500">Page {pagination.page} sur {pagination.totalPages}</p>
             <div className="flex gap-2">
               <button
                 onClick={() => fetchReports(pagination.page - 1)}
                 disabled={pagination.page <= 1}
-                className="rounded-lg border border-[#243044] p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
+                className="rounded-lg border border-gray-700/60 p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 onClick={() => fetchReports(pagination.page + 1)}
                 disabled={pagination.page >= pagination.totalPages}
-                className="rounded-lg border border-[#243044] p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
+                className="rounded-lg border border-gray-700/60 p-1.5 text-gray-400 hover:text-white disabled:opacity-40 transition-colors"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
