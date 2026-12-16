@@ -144,7 +144,7 @@ export default function ReportsPage() {
                 type="date"
                 value={form.date}
                 onChange={e => setForm(p => ({ ...p, date: e.target.value }))}
-                className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
               />
             </div>
           )}
@@ -157,7 +157,7 @@ export default function ReportsPage() {
                   type="date"
                   value={form.weekStart}
                   onChange={e => setForm(p => ({ ...p, weekStart: e.target.value }))}
-                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -166,7 +166,7 @@ export default function ReportsPage() {
                   type="date"
                   value={form.weekEnd}
                   onChange={e => setForm(p => ({ ...p, weekEnd: e.target.value }))}
-                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                  className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -180,7 +180,7 @@ export default function ReportsPage() {
               <select
                 value={form.incidentId}
                 onChange={e => setForm(p => ({ ...p, incidentId: e.target.value }))}
-                className="w-full max-w-md rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                className="w-full max-w-md rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
               >
                 <option value="">Choisir un incident...</option>
                 {incidents.map(inc => (

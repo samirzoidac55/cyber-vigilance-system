@@ -423,7 +423,7 @@ function CreateAlertModal({ onClose, onCreated }) {
             <input
               value={form.title}
               onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
-              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-[#3B82F6] focus:outline-none"
               placeholder="Titre de l'alerte"
             />
           </div>
@@ -433,7 +433,7 @@ function CreateAlertModal({ onClose, onCreated }) {
               value={form.description}
               onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
               rows={3}
-              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none resize-none"
+              className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-[#3B82F6] focus:outline-none resize-none"
               placeholder="Description détaillée..."
             />
           </div>
@@ -443,7 +443,7 @@ function CreateAlertModal({ onClose, onCreated }) {
               <select
                 value={form.severity}
                 onChange={(e) => setForm((p) => ({ ...p, severity: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-[#3B82F6] focus:outline-none"
               >
                 {['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFORMATIONAL'].map((s) => (
                   <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>
@@ -455,7 +455,7 @@ function CreateAlertModal({ onClose, onCreated }) {
               <select
                 value={form.category}
                 onChange={(e) => setForm((p) => ({ ...p, category: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-[#3B82F6] focus:outline-none"
               >
                 {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -467,7 +467,7 @@ function CreateAlertModal({ onClose, onCreated }) {
               <input
                 value={form.sourceIp}
                 onChange={(e) => setForm((p) => ({ ...p, sourceIp: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 font-mono focus:border-[#3B82F6] focus:outline-none"
                 placeholder="192.168.1.1"
               />
             </div>
@@ -476,7 +476,7 @@ function CreateAlertModal({ onClose, onCreated }) {
               <input
                 value={form.hostname}
                 onChange={(e) => setForm((p) => ({ ...p, hostname: e.target.value }))}
-                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-white font-mono focus:border-[#3B82F6] focus:outline-none"
+                className="w-full rounded-lg border border-[#243044] bg-gray-50 px-3 py-2 text-sm text-gray-900 font-mono focus:border-[#3B82F6] focus:outline-none"
                 placeholder="srv-web-01"
               />
             </div>

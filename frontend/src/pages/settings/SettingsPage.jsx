@@ -87,7 +87,7 @@ export default function SettingsPage() {
           type="number"
           value={val || 0}
           onChange={e => handleValueChange(setting.key, Number(e.target.value))}
-          className="w-40 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+          className="w-40 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
         />
       );
     }
@@ -97,7 +97,7 @@ export default function SettingsPage() {
         <select
           value={val || ''}
           onChange={e => handleValueChange(setting.key, e.target.value)}
-          className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+          className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
         >
           {setting.options.map(opt => (
             <option key={opt.value || opt} value={opt.value || opt}>{opt.label || opt}</option>
@@ -112,7 +112,7 @@ export default function SettingsPage() {
           value={val || ''}
           onChange={e => handleValueChange(setting.key, e.target.value)}
           rows={3}
-          className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none resize-none"
+          className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none resize-none"
         />
       );
     }
@@ -122,7 +122,7 @@ export default function SettingsPage() {
         type="text"
         value={val || ''}
         onChange={e => handleValueChange(setting.key, e.target.value)}
-        className="w-full max-w-sm rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+        className="w-full max-w-sm rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
       />
     );
   };

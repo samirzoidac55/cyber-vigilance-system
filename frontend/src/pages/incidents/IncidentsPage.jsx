@@ -280,7 +280,7 @@ function CreateIncidentModal({ onClose, onCreated }) {
             <input
               value={form.title}
               onChange={e => setForm(p => ({ ...p, title: e.target.value }))}
-              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
               placeholder="Titre de l'incident"
             />
           </div>
@@ -290,7 +290,7 @@ function CreateIncidentModal({ onClose, onCreated }) {
               value={form.description}
               onChange={e => setForm(p => ({ ...p, description: e.target.value }))}
               rows={3}
-              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none resize-none"
+              className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none resize-none"
               placeholder="Description de l'incident..."
             />
           </div>
@@ -300,7 +300,7 @@ function CreateIncidentModal({ onClose, onCreated }) {
               <select
                 value={form.severity}
                 onChange={e => setForm(p => ({ ...p, severity: e.target.value }))}
-                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
               >
                 {SEVERITIES.map(s => <option key={s} value={s}>{SEVERITY_LABELS[s]}</option>)}
               </select>
@@ -310,7 +310,7 @@ function CreateIncidentModal({ onClose, onCreated }) {
               <select
                 value={form.priority}
                 onChange={e => setForm(p => ({ ...p, priority: e.target.value }))}
-                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none"
+                className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none"
               >
                 {PRIORITIES.map(p => <option key={p} value={p}>{p}</option>)}
               </select>

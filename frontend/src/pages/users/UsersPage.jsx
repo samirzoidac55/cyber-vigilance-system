@@ -252,22 +252,22 @@ function UserFormModal({ user, onClose, onSaved }) {
           {error && <div className="rounded-lg bg-red-500/10 border border-red-500/30 px-3 py-2 text-sm text-red-400">{error}</div>}
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Nom *</label>
-            <input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            <input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none" />
           </div>
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1.5">Email *</label>
-            <input type="email" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none" />
+            <input type="email" value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none" />
           </div>
           {!isEdit && (
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Mot de passe *</label>
-              <input type="password" value={form.password} onChange={e => setForm(p => ({ ...p, password: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none" />
+              <input type="password" value={form.password} onChange={e => setForm(p => ({ ...p, password: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none" />
             </div>
           )}
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Rôle</label>
-              <select value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none">
+              <select value={form.role} onChange={e => setForm(p => ({ ...p, role: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none">
                 {['ADMIN', 'SOC_ANALYST', 'INCIDENT_MANAGER', 'VIEWER'].map(r => (
                   <option key={r} value={r}>{ROLE_LABELS[r] || r}</option>
                 ))}
@@ -275,7 +275,7 @@ function UserFormModal({ user, onClose, onSaved }) {
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-500 mb-1.5">Département</label>
-              <input value={form.department} onChange={e => setForm(p => ({ ...p, department: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-white focus:border-orange-500 focus:outline-none" />
+              <input value={form.department} onChange={e => setForm(p => ({ ...p, department: e.target.value }))} className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-900 focus:border-orange-500 focus:outline-none" />
             </div>
           </div>
           {isEdit && (
