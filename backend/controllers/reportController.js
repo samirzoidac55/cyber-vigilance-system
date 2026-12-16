@@ -12,12 +12,16 @@ export const getReports = asyncHandler(async (req, res) => {
 export const generateReport = asyncHandler(async (req, res) => {
   const { type, incidentId, period } = req.body;
 
+  // normalize type to enum value
+  const TYPE_MAP = { daily: 'DAILY', weekly: 'WEEKLY', incident: 'INCIDENT', analyst: 'ANALYST_ACTIVITY' };
+  const reportType = TYPE_MAP[type] || type || 'DAILY';
+
   const dateFrom = period?.from ? new Date(period.from) : new Date(Date.now() - 86400000 * 7);
   const dateTo = period?.to ? new Date(period.to) : new Date();
 
   let pdfBuffer, title;
 
-  if (type === 'INCIDENT' && incidentId) {
+  if (reportType === 'INCIDENT' && incidentId) {
     const incident = await Incident.findById(incidentId).populate('assignedTo', 'name').populate('relatedAlerts');
     if (!incident) {
       res.status(404);
@@ -27,17 +31,21 @@ export const generateReport = asyncHandler(async (req, res) => {
     title = `Rapport Incident ${incident.incidentRef}`;
   } else {
     const dateFilter = { createdAt: { $gte: dateFrom, $lte: dateTo } };
-    const totalAlerts = await Alert.countDocuments(dateFilter);
-    const criticalAlerts = await Alert.countDocuments({ ...dateFilter, severity: 'CRITICAL' });
-    const recentAlerts = await Alert.find(dateFilter).sort({ createdAt: -1 }).limit(20).lean();
-    const summary = { totalAlerts, criticalAlerts };
+    const [totalAlerts, criticalAlerts, openIncidents, resolvedIncidents, recentAlerts] = await Promise.all([
+      Alert.countDocuments(dateFilter),
+      Alert.countDocuments({ ...dateFilter, severity: 'CRITICAL' }),
+      Incident.countDocuments({ status: { $nin: ['RESOLVED', 'CLOSED'] } }),
+      Incident.countDocuments({ status: { $in: ['RESOLVED', 'CLOSED'] } }),
+      Alert.find(dateFilter).sort({ createdAt: -1 }).limit(20).lean(),
+    ]);
+    const summary = { totalAlerts, criticalAlerts, openIncidents, resolvedIncidents };
     pdfBuffer = await generateDailyReport(summary, recentAlerts);
-    title = 'Rapport SOC';
+    title = reportType === 'WEEKLY' ? 'Rapport SOC Hebdomadaire' : 'Rapport SOC Quotidien';
   }
 
   await Report.create({
     title,
-    type: type || 'DAILY',
+    type: reportType,
     generatedBy: req.user.id,
     generatedByName: req.user.name,
     period: { from: dateFrom, to: dateTo },

@@ -7,8 +7,9 @@ const REPORT_TYPES = [
   { id: 'daily', label: 'Quotidien' },
   { id: 'weekly', label: 'Hebdomadaire' },
   { id: 'incident', label: 'Incident' },
-  { id: 'analyst', label: 'Activité Analyste' },
 ];
+
+const TYPE_LABELS = { DAILY: 'Quotidien', WEEKLY: 'Hebdomadaire', INCIDENT: 'Incident', ANALYST_ACTIVITY: 'Analyste' };
 
 export default function ReportsPage() {
   const [activeTab, setActiveTab] = useState('daily');
@@ -45,8 +46,15 @@ export default function ReportsPage() {
     setError('');
     try {
       const payload = { type: activeTab };
-      if (activeTab === 'daily') payload.date = form.date;
-      if (activeTab === 'weekly') { payload.startDate = form.weekStart; payload.endDate = form.weekEnd; }
+      if (activeTab === 'daily') {
+        const d = new Date(form.date);
+        const next = new Date(form.date);
+        next.setDate(next.getDate() + 1);
+        payload.period = { from: d.toISOString(), to: next.toISOString() };
+      }
+      if (activeTab === 'weekly') {
+        payload.period = { from: new Date(form.weekStart).toISOString(), to: new Date(form.weekEnd).toISOString() };
+      }
       if (activeTab === 'incident') payload.incidentId = form.incidentId;
 
       const res = await api.post('/reports/generate', payload, { responseType: 'blob' });
@@ -184,10 +192,6 @@ export default function ReportsPage() {
             </div>
           )}
 
-          {activeTab === 'analyst' && (
-            <p className="text-sm text-gray-500">Le rapport d'activité analyste couvre les 30 derniers jours.</p>
-          )}
-
           {error && (
             <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {error}
@@ -236,7 +240,7 @@ export default function ReportsPage() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-800">
-                      {REPORT_TYPES.find(t => t.id === report.type)?.label || report.type} — {report.name || formatDate(report.createdAt)}
+                      {TYPE_LABELS[report.type] || report.type} — {report.title || formatDate(report.createdAt)}
                     </p>
                     <p className="text-xs text-gray-500">{timeAgo(report.createdAt)}</p>
                   </div>
