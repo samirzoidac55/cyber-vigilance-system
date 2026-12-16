@@ -88,6 +88,25 @@ export const assignAlert = asyncHandler(async (req, res) => {
   res.json({ success: true, data: alert });
 });
 
+export const bulkUpdateStatus = asyncHandler(async (req, res) => {
+  const { ids, status } = req.body;
+  if (!ids?.length || !status) {
+    res.status(400);
+    throw new Error('ids et status sont requis');
+  }
+  const result = await Alert.updateMany({ _id: { $in: ids } }, { status });
+  res.json({ success: true, data: { modifiedCount: result.modifiedCount } });
+});
+
+export const getAlertStats = asyncHandler(async (req, res) => {
+  const [bySeverity, byStatus, total] = await Promise.all([
+    Alert.aggregate([{ $group: { _id: '$severity', count: { $sum: 1 } } }]),
+    Alert.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
+    Alert.countDocuments(),
+  ]);
+  res.json({ success: true, data: { total, bySeverity, byStatus } });
+});
+
 // export CSV simple
 export const exportCSV = asyncHandler(async (req, res) => {
   const alerts = await Alert.find().sort({ createdAt: -1 }).limit(2000).lean();

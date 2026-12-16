@@ -40,6 +40,25 @@ export const createUser = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data: { _id: user._id, name: user.name, email: user.email, role: user.role } });
 });
 
+export const getUserById = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id).select('-password -refreshToken');
+  if (!user) {
+    res.status(404);
+    throw new Error('Utilisateur non trouvé');
+  }
+  res.json({ success: true, data: user });
+});
+
+export const deleteUser = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id);
+  if (!user) {
+    res.status(404);
+    throw new Error('Utilisateur non trouvé');
+  }
+  await user.deleteOne();
+  res.json({ success: true, message: 'Utilisateur supprimé' });
+});
+
 export const updateUser = asyncHandler(async (req, res) => {
   const { name, email, role, department, isActive } = req.body;
   const user = await User.findById(req.params.id);
